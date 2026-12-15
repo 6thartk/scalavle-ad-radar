@@ -109,5 +109,25 @@ class Pruebas(unittest.TestCase):
         with self.assertRaises(ValueError):
             s.historial(serie,"mensual")
 
+    def test_anuncio_ganador(self):
+        i = "1184044634376546"
+        razon = "El título muestra un pack con precio.</script><b>x</b>"
+        notas = {i: {"ganador": True, "por_que_ganador": razon, "visto": "Se lee el precio en el título.",
+                     "inferido": "Podría servir como pack.", "versiones": 2, "dias_desde_inicio": 18,
+                     "senales": ["dias_activo", ""], "visual": {"nivel": "metadatos"}}}
+        html = s.informe(self.c[:1], notas)
+        self.assertIn('"ganador": true', html)
+        self.assertIn('"por_que_ganador": "El título muestra un pack con precio.', html)
+        self.assertIn('"dias_desde_inicio": 18', html)
+        self.assertIn('"versiones": 2', html)
+        self.assertIn("Se lee el precio en el título.", html)
+        self.assertIn("Anuncio ganador", html)
+        self.assertIn("Por qué es ganador", html)
+        self.assertNotIn("precio.</script>", html)
+        self.assertNotIn('"ganador":', s.informe(self.c, {}))
+        falso = s.informe(self.c[:1], {i: {"ganador": False, "por_que_ganador": "Queda como ficha."}})
+        self.assertIn('"ganador": false', falso)
+        self.assertIn("Queda como ficha.", falso)
+
 if __name__=="__main__":
     unittest.main()

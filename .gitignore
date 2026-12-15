@@ -4,3 +4,7 @@ __pycache__/
 .DS_Store
 privado/
 salidas/
+node_modules/
+.next/
+.pglite/
+*.tsbuildinfo

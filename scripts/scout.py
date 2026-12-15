@@ -138,6 +138,23 @@ def agrupar(cortes, notas):
                     g[key]=limpiar(note[key])
             if "visual" in note:
                 g["visual"]=visual(note["visual"])
+            if note.get("ganador") is True:
+                g["ganador"] = True
+            elif note.get("ganador") is False:
+                g["ganador"] = False
+            for key in ("por_que_ganador", "visto", "inferido"):
+                val = limpiar(note.get(key))
+                if val:
+                    g[key] = val
+            if type(note.get("versiones")) is int and note["versiones"] > 0:
+                g["versiones"] = note["versiones"]
+            if type(note.get("dias_desde_inicio")) is int and note["dias_desde_inicio"] >= 0:
+                g["dias_desde_inicio"] = note["dias_desde_inicio"]
+            sen = note.get("senales")
+            if isinstance(sen, list):
+                limpias = [limpiar(x) for x in sen if isinstance(x, str) and limpiar(x)]
+                if limpias:
+                    g["senales"] = limpias
             if g["estado"] not in ESTADOS:
                 raise ValueError("Estado editorial inválido.")
     return sorted(grupos.values(), key=lambda g: (["probar","revisar","descartar"].index(g["estado"]),

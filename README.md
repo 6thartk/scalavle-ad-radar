@@ -116,3 +116,19 @@ Omite `--cerrado` si el intervalo de atribución aún no terminó. Las metas de 
 - [Cómo interpretar TikTok Top Ads](https://ads.tiktok.com/resources/help/article/how-to-use-the-top-ads-dashboard)
 - [Informe de Pinterest sobre el alcance del repositorio europeo](https://help.pinterest.com/sites/default/files/dsa/Pinterest-2025-DSA-Systemic-Risk-Assessment-and-Mitigation-Report.pdf#page=15)
 - [Metodología de YouTube’s Best in Ads](https://support.google.com/google-ads/answer/15609949?hl=en)
+
+## Aplicación del equipo
+
+La aplicación web en español es para el equipo de medios pagos. Comparte clientes, búsquedas, anuncios ganadores y el seguimiento semanal. No consulta la Biblioteca de Meta ni descarga videos: arma los enlaces públicos y guarda lo que el equipo anota. Los datos viven en la base del servidor.
+
+En local, con Node.js 22:
+
+```bash
+npm install
+npm test
+SCALAVLE_RADAR_GATE='un-codigo-solo-en-tu-entorno' npm run dev
+```
+
+El código de acceso se define en el entorno del proceso. No lo guardes en el repositorio. Sin esa variable la aplicación permanece cerrada. En el alojamiento, el valor lo genera la publicación.
+
+Future Dreams e Intepa Perú quedan como clientes de ejemplo. Las fichas y la serie de pantalón baggy usan la muestra pública del repositorio para enseñar el seguimiento; no son una consulta nueva.
