@@ -32,8 +32,8 @@ Proyecto independiente basado en la estructura de [TubeLab](https://github.com/T
 | Concepto de origen | Aplicación en este proyecto |
 |---|---|
 | Investigación de nicho y tendencias | scalavle-ads coordina meta-ad-scout, tiktok-ad-scout, pinterest-ad-scout y youtube-ad-scout según el mercado. |
-| Análisis de estructura y apertura | ad-creative-brief produce hipótesis propias a partir de evidencia disponible. |
-| Seguimiento de nicho | ad-watchlist compara muestras de anuncios y registra reapariciones. |
+| Análisis de estructura y apertura | ad-visual-review registra lo que se ve en cada pieza y ad-creative-brief produce hipótesis propias a partir de esa evidencia. |
+| Seguimiento de nicho | ad-watchlist repite una búsqueda con frecuencia semanal, interdiaria o diaria y registra qué anuncios se sostienen. |
 | Validación | ad-results analiza exclusivamente las adaptaciones propias con sus metas comerciales. |
 
 El cociente de vistas de un canal de YouTube no se traslada a los anuncios de Meta. La prioridad editorial se basa en pertinencia, claridad de la señal y posibilidad de aislar una variable. No se calculan ventas de terceros.
@@ -41,6 +41,51 @@ El cociente de vistas de un canal de YouTube no se traslada a los anuncios de Me
 ## Piloto de moda urbana
 
 El conector de Meta devolvió 526 resultados activos estimados para «polos oversize» y 66 para «pantalón baggy». Cada consulta aportó seis registros y los totales pueden solaparse. Se analizaron títulos, páginas, fechas e identificadores. No se inspeccionaron los videos, el gasto ni las conversiones. Los 12 IDs se presentan en 10 fichas. Tres de Kraniet comparten título. Cuatro sin título se mantienen separados. Se descartó una referencia de uniformes de cocina. Las dos pruebas propuestas se inspiran en las ofertas de Silent Control y Meur Style.
+
+## Ver los anuncios, no solo los títulos
+
+Un título muestra la oferta. No muestra cómo abre el video ni qué prenda aparece. El módulo skills/ad-visual-review hace que el agente abra la ficha pública de cada referencia y registre formato, apertura, demostración, texto en pantalla y llamada a la acción. Cada ficha lleva un nivel de evidencia.
+
+| Nivel | Qué permite afirmar |
+|---|---|
+| video | Apertura de 0 a 3 s, demostración, texto y cierre. |
+| imagen | Composición, texto y oferta de una pieza estática o carrusel. |
+| primer cuadro | Solo el fotograma inicial. No describe la apertura. |
+| metadatos | Solo título, página y fechas. La ficha queda por revisar. |
+
+La revisión se guarda en el archivo de notas dentro de `visual` y el informe la muestra en el bloque «Lo que se ve», con una etiqueta de evidencia por ficha. El programa rechaza una apertura sin nivel video. El video de terceros no se descarga ni se guarda. El analizador de video de la agencia se reserva para las piezas propias, porque admite enlaces de Drive, Dropbox o archivos directos y no fichas de bibliotecas.
+
+En el piloto las 10 fichas siguen en nivel metadatos. Revisarlas es el siguiente paso pendiente.
+
+## Seguimiento automático
+
+Una serie es una búsqueda fija que se repite con los mismos filtros. Cada corte se guarda en `seguimiento/<canal>-<país>-<consulta>/AAAA-MM-DD.json`. La carpeta seguimiento ya contiene el primer corte de las dos búsquedas del piloto.
+
+```bash
+python3 scripts/scout.py seguimiento seguimiento/meta-pe-polos-oversize --frecuencia interdiario --min-dias 14
+```
+
+| Frecuencia | Uso recomendado |
+|---|---|
+| semanal | Vigilancia general de una categoría. Opción por defecto. |
+| interdiario | Campañas cortas y lanzamientos de un competidor. Con fecha de fin. |
+| diario | Una semana de oferta puntual. |
+
+El resultado separa `sostenidos` (siguen en la muestra tras `min-dias` o más), `nuevos_en_ultimo_corte`, `no_reaparecio`, los `saltos` entre cortes mayores que la frecuencia y la fecha del `proximo_corte`. Un corte fallido se guarda con cobertura pendiente y no cuenta como ausencia. Que un anuncio no reaparezca no prueba su baja. Para seguimiento conviene un límite de 25 fichas. Las series del piloto usan 6 y sirven de demostración.
+
+El programa no se ejecuta solo. La repetición la hace el agente con una tarea programada. El pedido listo para copiar y las expresiones de horario están en skills/ad-watchlist. Hasta ahora no se ha programado ninguna.
+
+## Las cuatro plataformas en un mismo informe
+
+TikTok, Pinterest y YouTube usan el mismo esquema que Meta, con `ad_snapshot_url` del dominio oficial de cada canal. Dos campos opcionales guardan la evidencia propia de esos paneles: `objective` para el objetivo filtrado y `signal` para la clasificación tal como se publica, por ejemplo «Top 10 % de CTR». Un canal que no se pudo consultar se guarda con `"ads": []` y `coverage` en `pendiente` o `sin cobertura`, y el informe lo muestra en la cabecera en lugar de omitirlo. El ejemplo declara así los tres canales que el piloto no consultó.
+
+```json
+{"platform": "TikTok", "country": "PE", "date": "2026-12-16", "query": "baggy jeans", "filters": "Industria moda · objetivo conversiones · 30 días",
+ "ads": [{"id": "ID-de-la-ficha", "page_name": "Marca", "objective": "Conversiones", "signal": "Top 10 % de CTR",
+          "ad_snapshot_url": "https://ads.tiktok.com/business/creativecenter/topads/ID-de-la-ficha/pc/en"}]}
+```
+
+El bloque anterior ilustra el formato y no contiene datos reales.
 
 ## Reproducir y ampliar
 

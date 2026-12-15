@@ -6,7 +6,7 @@ license: MIT
 
 # De una referencia a una prueba
 
-Elige hasta tres ángulos distintos. Enlaza la ficha y anota si viste el video, solo el primer cuadro o solo los metadatos. Un título comercial puede sugerir un ángulo, no demuestra cómo abre el video.
+Elige hasta tres ángulos distintos. Enlaza la ficha y usa el nivel de evidencia de ad-visual-review: video, imagen, primer cuadro o metadatos. Si una referencia para probar sigue en metadatos, revísala antes de escribir el guion. Un título comercial puede sugerir un ángulo, no demuestra cómo abre el video.
 
 1. Identifica la duda del comprador y la promesa. Distingue el ángulo (p. ej. versatilidad) del formato (p. ej. transición entre tres looks). Si la duda es inferida, declárala.
 2. Redacta un guion propio con tiempo, plano, texto o voz, demostración y CTA. Para 15 s prueba una apertura de 0–3 s, demostración de 3–11 s y cierre de 11–15 s. No repitas textos ni uses material del competidor como si fuera de la marca.

@@ -138,5 +138,35 @@
         "currency": "PEN"
       }
     ]
+  },
+  {
+    "platform": "TikTok",
+    "query": "polos oversize",
+    "country": "PE",
+    "status": "",
+    "date": "2026-12-15",
+    "coverage": "pendiente",
+    "coverage_note": "Top Ads sin consultar en el piloto",
+    "ads": []
+  },
+  {
+    "platform": "Pinterest",
+    "query": "polos oversize",
+    "country": "PE",
+    "status": "",
+    "date": "2026-12-15",
+    "coverage": "pendiente",
+    "coverage_note": "Repositorio con cobertura europea. Perú por confirmar",
+    "ads": []
+  },
+  {
+    "platform": "YouTube",
+    "query": "polos oversize",
+    "country": "PE",
+    "status": "",
+    "date": "2026-12-15",
+    "coverage": "pendiente",
+    "coverage_note": "Transparency Center sin consultar en el piloto",
+    "ads": []
   }
 ]

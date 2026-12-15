@@ -66,5 +66,48 @@ class Pruebas(unittest.TestCase):
                 dict(id="demo",page_name="Ejemplo",ad_snapshot_url="https://"+host+"/")])
             self.assertEqual(s.normalizar(d)[0]["platform"],plat)
 
+    def test_evidencia_visual(self):
+        i=self.c[0]["rows"][0]["id"]
+        g=s.agrupar(self.c,{i:{"visual":{"nivel":"video","formato":"Video vertical","apertura":"Modelo gira con el polo puesto","fecha":"2026-12-16"}}})
+        v=next(x for x in g if x["ads"][0]["id"]==i)["visual"]
+        self.assertEqual((v["nivel"],v["fecha"]),("video","2026-12-16"))
+        self.assertEqual(sum(x["visual"]["nivel"]=="metadatos" for x in g),9)
+        self.assertIn("Lo que se ve",s.informe(self.c,{i:{"visual":{"nivel":"imagen","formato":"Carrusel"}}}))
+        for malo in [{"nivel":"metadatos","formato":"Video"},{"nivel":"primer cuadro","apertura":"Gira"},{"nivel":"visto"},"video"]:
+            with self.assertRaises(ValueError):
+                s.agrupar(self.c,{i:{"visual":malo}})
+
+    def test_cobertura_por_canal(self):
+        self.assertEqual([c["coverage"] for c in self.c],["consultado"]*2+["pendiente"]*3)
+        base=dict(platform="Pinterest",query="test",country="PE",date="2026-12-15")
+        self.assertEqual(s.normalizar(base|dict(coverage="sin cobertura",ads=[]))[0]["coverage"],"sin cobertura")
+        ficha=dict(id="demo",page_name="Ejemplo",ad_snapshot_url="https://ads.pinterest.com/")
+        with self.assertRaises(ValueError):
+            s.normalizar(base|dict(coverage="pendiente",ads=[ficha]))
+        r=s.normalizar(base|dict(ads=[ficha|dict(signal="Top 10 % de CTR",objective="Conversiones")]))[0]["rows"][0]
+        self.assertEqual((r["signal"],r["objective"]),("Top 10 % de CTR","Conversiones"))
+
+    def test_seguimiento(self):
+        def corte(dia,quitar=(),vacio=False):
+            c=copy.deepcopy(self.c[0])
+            c["date"]=dia
+            c["rows"]=[] if vacio else [a for n,a in enumerate(c["rows"]) if n not in quitar]
+            if vacio:
+                c["coverage"]="pendiente"
+            return c
+        serie=[corte("2026-12-15"),corte("2026-12-17",quitar=(0,)),corte("2026-12-19",vacio=True),corte("2026-12-31",quitar=(0,1))]
+        r=s.historial(serie[::-1],"interdiario",14)
+        self.assertEqual(r["cortes"],["2026-12-15","2026-12-17","2026-12-31"])
+        self.assertEqual(r["cortes_sin_datos"],["2026-12-19"])
+        self.assertEqual((len(r["sostenidos"]),len(r["no_reaparecio"]),r["nuevos_en_ultimo_corte"]),(4,2,[]))
+        self.assertEqual((r["saltos"],r["proximo_corte"]),([["2026-12-17","2026-12-31"]],"2027-01-02"))
+        self.assertEqual(s.historial(serie,"semanal",30)["sostenidos"],[])
+        self.assertEqual(s.historial(serie[:1])["nuevos_en_ultimo_corte"],[])
+        for mala in [serie[:1]*2,[serie[0],self.c[1]],serie[2:3]]:
+            with self.assertRaises(ValueError):
+                s.historial(mala)
+        with self.assertRaises(ValueError):
+            s.historial(serie,"mensual")
+
 if __name__=="__main__":
     unittest.main()

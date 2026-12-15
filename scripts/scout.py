@@ -13,6 +13,10 @@ LIMA = timezone(timedelta(hours=-5))
 HOSTS = {"Meta": ("facebook.com",), "TikTok": ("tiktok.com",),
          "Pinterest": ("pinterest.com",), "YouTube": ("google.com", "youtube.com", "youtu.be")}
 ESTADOS = {"probar", "revisar", "descartar"}
+NIVELES = {"video", "imagen", "primer cuadro", "metadatos"}
+COBERTURA = {"consultado", "pendiente", "sin cobertura"}
+FRECUENCIAS = {"diario": 1, "interdiario": 2, "semanal": 7}
+CLAVES = ("platform", "country", "query", "status", "filters")
 
 
 def leer(path):
@@ -60,9 +64,15 @@ def normalizar(datos):
         pais = limpiar(d["country"]).upper()
         if not re.fullmatch("[A-Z]{2}", pais):
             raise ValueError("Indica un país en dos letras.")
+        cob = limpiar(d.get("coverage")) or ("consultado" if payload["ads"] else "pendiente")
+        if cob not in COBERTURA:
+            raise ValueError("Cobertura no válida. Usa consultado, pendiente o sin cobertura.")
+        if cob != "consultado" and payload["ads"]:
+            raise ValueError("Un canal pendiente o sin cobertura no lleva fichas.")
         c = dict(platform=plat, country=pais, date=fecha(d["date"]), query=limpiar(d["query"]),
                  status=limpiar(d.get("status")), filters=limpiar(d.get("filters")),
-                 estimated=payload.get("estimated_total_count"), rows=[])
+                 estimated=payload.get("estimated_total_count"), coverage=cob,
+                 coverage_note=limpiar(d.get("coverage_note")), rows=[])
         if not c["date"] or not c["query"]:
             raise ValueError("Faltan la fecha o la consulta.")
         vistos = set()
@@ -77,9 +87,28 @@ def normalizar(datos):
                 page=limpiar(a.get("page_id")), title=limpiar(a.get("ad_creative_link_title")),
                 body=limpiar(a.get("ad_creative_body")), start=fecha(a.get("ad_delivery_start_time")),
                 created=fecha(a.get("ad_creation_time")),
+                signal=limpiar(a.get("signal")), objective=limpiar(a.get("objective")),
                 url=enlace(a["ad_snapshot_url"], plat)))
         cortes.append(c)
     return cortes
+
+
+def visual(v):
+    """Lo que el agente vio en la ficha. Sin pieza vista no se describe la pieza."""
+    if not isinstance(v, dict):
+        raise ValueError("visual debe ser un objeto.")
+    r = {k: limpiar(v.get(k)) for k in ("nivel", "formato", "apertura", "demostracion", "texto", "cta")}
+    r = {k: x for k, x in r.items() if x}
+    r.setdefault("nivel", "metadatos")
+    if r["nivel"] not in NIVELES:
+        raise ValueError("Nivel visual no válido. Usa video, imagen, primer cuadro o metadatos.")
+    if r["nivel"] == "metadatos" and len(r) > 1:
+        raise ValueError("Con solo metadatos no describas la pieza.")
+    if r["nivel"] != "video" and ("apertura" in r or "demostracion" in r):
+        raise ValueError("Apertura y demostración requieren haber visto el video.")
+    if v.get("fecha"):
+        r["fecha"] = fecha(v["fecha"])
+    return r
 
 
 def agrupar(cortes, notas):
@@ -99,7 +128,7 @@ def agrupar(cortes, notas):
             g = grupos.setdefault(clave,dict(platform=c["platform"],country=c["country"],
                                               cuts=[],ads=[],estado="revisar",angulo="Ficha pendiente",
                                               motivo="Comprueba el producto y la pieza en la biblioteca.",
-                                              prueba=""))
+                                              prueba="",visual={"nivel":"metadatos"}))
             g["ads"].append(a)
             if j not in g["cuts"]:
                 g["cuts"].append(j)
@@ -107,6 +136,8 @@ def agrupar(cortes, notas):
             for key in ("estado","angulo","motivo","prueba"):
                 if key in note:
                     g[key]=limpiar(note[key])
+            if "visual" in note:
+                g["visual"]=visual(note["visual"])
             if g["estado"] not in ESTADOS:
                 raise ValueError("Estado editorial inválido.")
     return sorted(grupos.values(), key=lambda g: (["probar","revisar","descartar"].index(g["estado"]),
@@ -117,12 +148,53 @@ def comparar(antes, despues):
     if len(antes)!=1 or len(despues)!=1:
         raise ValueError("Usa un solo corte por archivo.")
     a,b = antes[0],despues[0]
-    if any(a[k]!=b[k] for k in ("platform","country","query","status","filters")) or a["date"]>=b["date"]:
+    if any(a[k]!=b[k] for k in CLAVES) or a["date"]>=b["date"]:
         raise ValueError("Usa filtros equivalentes y una fecha posterior.")
     x,y = [{f["id"]: f["url"] for f in t["rows"]} for t in (a,b)]
     return {"primera_observacion":[y[k] for k in y if k not in x],
             "ambos_cortes":[y[k] for k in y if k in x],
             "no_reaparecio":[x[k] for k in x if k not in y]}
+
+
+def historial(cortes, frecuencia=None, min_dias=14):
+    """Serie de cortes de una misma búsqueda. Registra observaciones, no bajas ni gasto."""
+    if frecuencia is not None and frecuencia not in FRECUENCIAS:
+        raise ValueError("Frecuencia no válida. Usa diario, interdiario o semanal.")
+    if min_dias < 1:
+        raise ValueError("min_dias debe ser positivo.")
+    if not cortes or any(c[k]!=cortes[0][k] for c in cortes for k in CLAVES):
+        raise ValueError("Todos los cortes deben compartir plataforma, país, consulta, estado y filtros.")
+    cortes = sorted(cortes, key=lambda c: c["date"])
+    if len({c["date"] for c in cortes}) != len(cortes):
+        raise ValueError("Usa un solo corte por fecha.")
+    validos = [c for c in cortes if c["coverage"]=="consultado"]
+    if not validos:
+        raise ValueError("Ningún corte tiene fichas consultadas.")
+    dia = date.fromisoformat
+    ads = {}
+    for c in validos:
+        for a in c["rows"]:
+            h = ads.setdefault(a["id"], dict(id=a["id"],marca=a["brand"],titulo=a["title"],url=a["url"],
+                                             primera_observacion=c["date"],observaciones=0))
+            h["ultima_observacion"] = c["date"]
+            h["observaciones"] += 1
+    fechas = [c["date"] for c in validos]
+    for h in ads.values():
+        h["dias_entre_observaciones"] = (dia(h["ultima_observacion"])-dia(h["primera_observacion"])).days
+        h["en_ultimo_corte"] = h["ultima_observacion"]==fechas[-1]
+    lista = sorted(ads.values(), key=lambda h: (not h["en_ultimo_corte"],-h["dias_entre_observaciones"],h["id"]))
+    b = cortes[0]
+    res = dict(plataforma=b["platform"],pais=b["country"],consulta=b["query"],cortes=fechas,
+               cortes_sin_datos=[c["date"] for c in cortes if c["coverage"]!="consultado"],
+               sostenidos=[h["url"] for h in lista if h["en_ultimo_corte"] and h["dias_entre_observaciones"]>=min_dias],
+               nuevos_en_ultimo_corte=[h["url"] for h in lista if len(fechas)>1 and h["primera_observacion"]==fechas[-1]],
+               no_reaparecio=[h["url"] for h in lista if not h["en_ultimo_corte"]],anuncios=lista)
+    if frecuencia:
+        n = FRECUENCIAS[frecuencia]
+        res |= dict(frecuencia=frecuencia,
+                    saltos=[[x,y] for x,y in zip(fechas,fechas[1:]) if (dia(y)-dia(x)).days>n],
+                    proximo_corte=(dia(fechas[-1])+timedelta(days=n)).isoformat())
+    return res
 
 
 def evaluar(gasto,compras,valor,cpa_max,roas_min,min_compras,min_gasto,cerrado=False):
@@ -163,6 +235,10 @@ def main():
     c=subs.add_parser("comparar",help="Contrasta dos cortes con los mismos filtros.")
     c.add_argument("antes")
     c.add_argument("despues")
+    h=subs.add_parser("seguimiento",help="Resume una carpeta con un corte por fecha de la misma búsqueda.")
+    h.add_argument("carpeta")
+    h.add_argument("--frecuencia",choices=sorted(FRECUENCIAS))
+    h.add_argument("--min-dias",type=int,default=14)
     e=subs.add_parser("evaluar",help="Comprueba metas de una pieza propia.")
     for campo in ("gasto","compras","valor","cpa-max","roas-min","min-compras","min-gasto"):
         e.add_argument("--"+campo,required=True,type=int if "compras" in campo else float)
@@ -176,7 +252,13 @@ def main():
             out.write_text(informe(normalizar(leer(a.archivo)),leer(a.notas) if a.notas else {}),encoding="utf8")
             print(out)
             return
-        if a.accion=="comparar":
+        if a.accion=="seguimiento":
+            archivos=sorted(Path(a.carpeta).glob("*.json"))
+            cortes=[x for f in archivos for x in normalizar(leer(f))]
+            if len(cortes)!=len(archivos):
+                raise ValueError("Cada archivo debe contener una sola búsqueda.")
+            res=historial(cortes,a.frecuencia,a.min_dias)
+        elif a.accion=="comparar":
             res=comparar(normalizar(leer(a.antes)),normalizar(leer(a.despues)))
         else:
             res=evaluar(**{k:v for k,v in vars(a).items() if k!="accion"})

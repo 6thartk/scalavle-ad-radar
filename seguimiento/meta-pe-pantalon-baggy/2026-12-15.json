@@ -1,0 +1,71 @@
+{
+  "platform": "Meta",
+  "query": "pantalón baggy",
+  "country": "PE",
+  "status": "ACTIVE",
+  "date": "2026-12-15",
+  "estimated_total_count": 66,
+  "ads": [
+    {
+      "id": "3453230838309712",
+      "page_id": 428731176987127,
+      "page_name": "Cosmos Fit",
+      "ad_creative_link_title": "ENVIO GRATIS✅+ REGALO SORPRESA🎁",
+      "ad_creation_time": 1797355500,
+      "ad_delivery_start_time": 1797361716,
+      "ad_snapshot_url": "https://www.facebook.com/ads/library/?id=3453230838309712",
+      "currency": "PEN"
+    },
+    {
+      "id": "1712072730632104",
+      "page_id": 549107044958460,
+      "page_name": "Tienda online - Meur Style",
+      "ad_creative_link_title": "Tienda online - Meur Style | 🔥 ¡3 looks por solo S/170! | 🎄 ¡Esta Navidad se estrena! | 😎 ¡Estrena con mucho flow! | Super combo de locura 🤗🥳",
+      "ad_creation_time": 1797315276,
+      "ad_delivery_start_time": 1797321593,
+      "ad_snapshot_url": "https://www.facebook.com/ads/library/?id=1712072730632104",
+      "currency": "PEN"
+    },
+    {
+      "id": "4303904326410549",
+      "page_id": 107542501742819,
+      "page_name": "Fearless.peru.",
+      "ad_creative_link_title": "Fearless.peru. | CARGO PANTS 3.0 | Chatea con nosotros | Chatea con nosotros",
+      "ad_creation_time": 1797300257,
+      "ad_delivery_start_time": 1797305258,
+      "ad_snapshot_url": "https://www.facebook.com/ads/library/?id=4303904326410549",
+      "currency": "PEN"
+    },
+    {
+      "id": "2327853251191391",
+      "page_id": 521772934349421,
+      "page_name": "Fashion Center WOMAN",
+      "ad_creative_link_title": "",
+      "ad_creation_time": 1797216067,
+      "ad_delivery_start_time": 1797231306,
+      "ad_snapshot_url": "https://www.facebook.com/ads/library/?id=2327853251191391",
+      "currency": "PEN"
+    },
+    {
+      "id": "1121605147592305",
+      "page_id": 1438072006054037,
+      "page_name": "FK importaciones ",
+      "ad_creative_link_title": "",
+      "ad_creation_time": 1797173993,
+      "ad_delivery_start_time": 1797179613,
+      "ad_snapshot_url": "https://www.facebook.com/ads/library/?id=1121605147592305",
+      "currency": "PEN"
+    },
+    {
+      "id": "2241754749770678",
+      "page_id": 448169072265576,
+      "page_name": "Parachef Uniformes Calzados",
+      "ad_creative_link_title": "REGALA LOOK COMPLETO CHEF de CHEFWORKS",
+      "ad_creation_time": 1797105628,
+      "ad_delivery_start_time": 1797111225,
+      "ad_snapshot_url": "https://www.facebook.com/ads/library/?id=2241754749770678",
+      "currency": "PEN"
+    }
+  ],
+  "filters": "límite 6 · orden del conector"
+}
