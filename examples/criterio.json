@@ -1,0 +1,8 @@
+{
+ "1184044634376546":{"estado":"probar","angulo":"Precio por conjunto","motivo":"El título agrupa dos polos y dos joggers con un precio total. El corte de las prendas queda por confirmar.","prueba":"Si existe un pack aprobado, compara la apertura con el precio total frente a una apertura sin precio. Conserva el mismo cierre, tomas y oferta."},
+ "1712072730632104":{"estado":"probar","angulo":"Tres looks","motivo":"Entre los títulos de Meur Style aparece una propuesta de tres looks por S/170. Falta verificar si el producto exacto coincide.","prueba":"Compara «Un pantalón, tres planes» frente a «Así queda puesto». Conserva las tres combinaciones, el producto, el precio y el destino."},
+ "2966571930376755":{"estado":"revisar","angulo":"Separación con adelanto","motivo":"Tres IDs comparten la misma frase de reserva. Puede resultar útil para ventas por WhatsApp si la tienda admite adelantos.","prueba":"Confirma las condiciones de separación antes de redactar. Para medir el resultado, cuenta pedidos pagados."},
+ "3453230838309712":{"estado":"revisar","angulo":"Envío y obsequio","motivo":"La oferta es visible en el título. El producto y sus condiciones necesitan revisión.","prueba":"Si el envío está incluido, prueba destacar ese beneficio sin cambiar el obsequio ni el precio."},
+ "4303904326410549":{"estado":"revisar","angulo":"Venta por chat","motivo":"El título menciona cargo pants y contacto por chat. Comprueba el corte antes de vincularlo a la búsqueda de baggy.","prueba":"Revisa el destino y confirma si existe una conversación que se pueda asociar a un pedido pagado."},
+ "2241754749770678":{"estado":"descartar","angulo":"Uniforme de cocina","motivo":"El título presenta un conjunto para chef. Queda fuera de esta investigación de moda urbana."}
+}
