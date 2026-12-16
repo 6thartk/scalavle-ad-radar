@@ -1,6 +1,6 @@
 # API para el bot de análisis
 
-El equipo pulsa **Analizar** en un cliente. La app crea un trabajo y envía un POST firmado al webhook configurado en `RADAR_WEBHOOK_URL` (si no hay variable, usa `https://api2.cursor.sh/automations/webhook/c9fad989-22b7-515b-9b20-c521b37a2e84`).
+El equipo pulsa **Analizar** en un cliente. La app crea un trabajo y envía un POST firmado a la URL de `RADAR_WEBHOOK_URL`. Si esa variable o `RADAR_PUBLIC_BASE_URL` no están definidas, el encargo no sale del servidor.
 
 Esa URL no es un secreto. El secreto sí lo es: `RADAR_BOT_TOKEN`. No lo escribas en el repositorio. El bot lo usa para dos cosas: comprobar `X-Radar-Signature` en el encargo que recibe, y llamar a esta API con `Authorization: Bearer`.
 
@@ -14,11 +14,11 @@ La firma del encargo es `X-Radar-Signature: t=<segundos unix>,v1=<hex>`. `v1` es
   "brand_link": "https://instagram.com/marca",
   "country": "PE",
   "notes": "",
-  "results_api_base": "https://radar-anuncios-7652.apps.grok.bot"
+  "results_api_base": "https://radar.ejemplo.test"
 }
 ```
 
-`results_api_base` sale de `RADAR_PUBLIC_BASE_URL` o, si no está, de `https://radar-anuncios-7652.apps.grok.bot`. Las rutas de abajo cuelgan de esa base. Esta API no usa el código de acceso del equipo.
+`results_api_base` es el valor de `RADAR_PUBLIC_BASE_URL`, sin barra final. Las rutas de abajo cuelgan de esa base. Esta API no usa el código de acceso del equipo.
 
 Sustituye `$BASE`, `$JOB` y `$RADAR_BOT_TOKEN`. El token va en el entorno del bot, no en el comando que se archive.
 

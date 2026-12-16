@@ -210,7 +210,7 @@ test("un origen cruzado no puede escribir", () => {
   assert.equal(origenPermitido(new Headers({ "sec-fetch-site": "same-origin" })), true);
   assert.equal(origenPermitido(new Headers({ "sec-fetch-site": "cross-site" })), false);
   assert.equal(origenPermitido(new Headers()), false);
-  assert.equal(origenPermitido(new Headers({ origin: "https://ejemplo.test" })), true);
+  assert.equal(origenPermitido(new Headers({ origin: "https://ejemplo.test" })), false);
 });
 
 test("la captura tiene que ser una imagen real y pequeña", () => {

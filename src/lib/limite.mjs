@@ -1,5 +1,4 @@
-/** Una sola cubeta. No se usa una dirección que el cliente pueda elegir. */
-export const CLAVE_PUERTA = "puerta";
+import { randomBytes } from "node:crypto";
 
 const cubos = new Map();
 const VENTANA = 10 * 60 * 1000;
@@ -22,4 +21,10 @@ export function anotarFallo(ip, ahora = Date.now()) {
 
 export function reiniciarIntentos() {
   cubos.clear();
+}
+
+/** Cada navegador lleva su propio contador en una cookie que emite el servidor. */
+export function claveDeIntento(cookie) {
+  if (typeof cookie === "string" && /^[a-f0-9]{32}$/.test(cookie)) return { clave: cookie, nueva: false };
+  return { clave: randomBytes(16).toString("hex"), nueva: true };
 }

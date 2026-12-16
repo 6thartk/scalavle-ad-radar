@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { BASE_PUBLICA, NOMBRE_TOKEN_BOT } from "./config.mjs";
+import { NOMBRE_TOKEN_BOT, basePublica, webhookAnalisis } from "./config.mjs";
 import { crearReferencia, obtenerCliente } from "./datos";
 import { sql } from "./db";
 import { ErrorDatos, traducirError } from "./errores";
@@ -80,8 +80,11 @@ export async function obtenerTrabajo(id: string) {
 
 async function despachar(trabajo: Trabajo, nombre: string) {
   const secreto = (process.env[NOMBRE_TOKEN_BOT] ?? "").trim();
+  const url = webhookAnalisis();
+  const base = basePublica();
   if (!secreto) throw new ErrorDatos("Falta RADAR_BOT_TOKEN en el servidor. El encargo no se envió.");
-  await entregarAnalisis(cargaWebhook(trabajo, nombre, BASE_PUBLICA), { secreto });
+  if (!url || !base) throw new ErrorDatos("Faltan RADAR_WEBHOOK_URL o RADAR_PUBLIC_BASE_URL. El encargo no se envió.");
+  await entregarAnalisis(cargaWebhook(trabajo, nombre, base), { secreto, url });
 }
 
 export async function crearTrabajo(clienteId: string, valor: { enlace: string; pais: string; notas: string }) {

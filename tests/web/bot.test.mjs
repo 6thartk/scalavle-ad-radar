@@ -4,13 +4,18 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { cargaWebhook, enlaceMarcaValido, firmarEntrega, tokenBotCoincide, validarCierre, validarHallazgos, validarPedido, validarResumen } from "../../src/lib/bot.mjs";
 import { leerTextoLimitado } from "../../src/lib/cuerpo.mjs";
-import { CLAVE_PUERTA } from "../../src/lib/limite.mjs";
+import { claveDeIntento } from "../../src/lib/limite.mjs";
 import { entregarAnalisis } from "../../src/lib/webhook.mjs";
 
 test("la puerta no usa una dirección que el cliente pueda fijar", () => {
   const src = readFileSync(new URL("../../app/api/entrar/route.ts", import.meta.url), "utf8");
   assert.equal(/x-forwarded-for/i.test(src), false);
-  assert.equal(CLAVE_PUERTA, "puerta");
+  assert.equal(/CLAVE_PUERTA/.test(src), false);
+  const propia = claveDeIntento("ab".repeat(16));
+  assert.equal(propia.nueva, false);
+  assert.equal(claveDeIntento("otra-cosa").nueva, true);
+  const config = readFileSync(new URL("../../src/lib/config.mjs", import.meta.url), "utf8");
+  assert.equal(config.includes("https://"), false);
 });
 
 test("el cuerpo se corta aunque no venga Content-Length", async () => {
@@ -71,14 +76,14 @@ test("la carga del webhook trae la base de resultados y va firmada", async () =>
   const carga = cargaWebhook(
     { id: "job-1", cliente_id: "future-dreams", enlace_marca: "https://instagram.com/marca", pais: "PE", notas: "" },
     "Future Dreams",
-    "https://radar-anuncios-7652.apps.grok.bot/",
+    "https://radar.ejemplo.test/",
   );
   assert.deepEqual(Object.keys(carga).sort(), ["brand_link", "client_id", "client_name", "country", "job_id", "notes", "results_api_base"].sort());
-  assert.equal(carga.results_api_base, "https://radar-anuncios-7652.apps.grok.bot");
+  assert.equal(carga.results_api_base, "https://radar.ejemplo.test");
   let visto = null;
   await entregarAnalisis(carga, {
     secreto: "secreto-de-prueba",
-    url: "https://api2.cursor.sh/automations/webhook/demo",
+    url: "https://hooks.ejemplo.test/analisis",
     ahora: 1700000000,
     fetchImpl: async (url, init) => {
       visto = { url, init };

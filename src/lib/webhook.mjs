@@ -1,12 +1,11 @@
-import { WEBHOOK_ANALISIS } from "./config.mjs";
 import { firmarEntrega } from "./bot.mjs";
 
 /**
  * @param {Record<string, unknown>} carga
- * @param {{ secreto: string, url?: string, fetchImpl?: typeof fetch, ahora?: number }} opciones
+ * @param {{ secreto: string, url: string, fetchImpl?: typeof fetch, ahora?: number }} opciones
  */
 export async function entregarAnalisis(carga, opciones) {
-  const url = opciones.url || WEBHOOK_ANALISIS;
+  const url = opciones.url;
   let destino;
   try {
     destino = new URL(url);
