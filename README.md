@@ -1,10 +1,56 @@
 # Scalavle Ad Radar · Investigación de anuncios
 
-Versión 0.1 para analizar publicidad de moda. El agente busca en las bibliotecas que tenga disponibles y prepara hipótesis para el equipo creativo. El programa local ordena sus resultados. El piloto del 15 de diciembre de 2026 usa datos públicos de Meta Perú.
+Versión 0.2 para analizar publicidad de moda. El agente busca en las bibliotecas que tenga disponibles y prepara hipótesis para el equipo creativo. El programa local ordena sus resultados. El piloto del 15 de diciembre de 2026 usa datos públicos de Meta Perú.
+
+[Guía de instalación y uso con ChatGPT, Claude Code, Codex y Grok Bot](INSTALACION-Y-USO.md)
+
+## Informe visual 0.2
+
+La galería y la lista admiten filtros por fuente, marca, ángulo, formato, precio, moneda y tipo de oferta. Los estados, notas y favoritos se guardan en el navegador cuando permite almacenamiento local. Se separan por cliente y muestra. Usa la exportación CSV para compartir una selección, con una fila por ID. El HTML conserva la foto de los datos en la fecha del informe y no sincroniza los cambios entre dispositivos.
+
+### Genera un informe por cliente
+
+Desde la carpeta raíz, con Python 3.10 o superior, prueba el siguiente comando con los datos públicos del piloto.
+
+```bash
+python3 scripts/scout.py informe examples/meta-peru.json --notas examples/criterio.json --cliente "Demo" --categoria "Moda urbana" --salida demo-visual.html
+```
+
+Para un cliente real, sustituye los dos JSON y guarda la salida fuera del repositorio compartido. Si omites la categoría se usará el término consultado. El botón **Nueva búsqueda** prepara el pedido y el acceso al portal. Para actualizar la muestra debes generar un nuevo informe.
+
+### Usa capturas de cada anuncio
+
+Agrega `--portadas ./capturas` si tienes una carpeta de imágenes autorizadas. Cada nombre combina la plataforma, el código del país y el ID exacto. Por ejemplo, `Meta-PE-1184044634376546.jpg`. Se admiten JPG, JPEG, PNG y WebP con extensión en minúsculas, hasta 5 MiB por imagen. El HTML incorpora las imágenes, por lo que debes revisar qué contiene antes de compartirlo.
+
+Sin captura se muestran las iniciales del anunciante. Solo el HTML de ejemplo incluye portadas ilustrativas generadas con IA. Se identifican en las fichas y no prueban cómo era el anuncio original. El archivo regenerado con el comando anterior conserva los datos de la muestra y utiliza iniciales.
+
+### Datos opcionales en las notas
+
+Ejemplo para una referencia de la muestra, con una propuesta creativa propia.
+
+```json
+{
+  "Meta:PE:1184044634376546": {
+    "estado": "probar",
+    "angulo": "Precio por conjunto",
+    "resumen": "2 polos y 2 joggers por S/100",
+    "precio": 100,
+    "moneda": "PEN",
+    "tipo_precio": "Pack",
+    "motivo": "El título ofrece cuatro prendas por un precio total.",
+    "prueba": "Comparar el momento de aparición del precio.",
+    "control": "Mostrar el precio al cierre.",
+    "variante": "Añadir el mismo precio al inicio.",
+    "indicador": "Costo por compra del pack"
+  }
+}
+```
+
+Registra el precio documentado sin símbolos de moneda. Diferencia unidad, pack y adelanto. Si falta el precio, omite ese campo. Con un rango activo, la vista incluye solo grupos con al menos un anuncio que cumpla los filtros y conserva los ID del grupo. Las fichas agrupadas muestran primero los datos del primer anuncio. Revisa la evidencia y los precios de cada ID en el detalle.
 
 ## Primer uso sin programar
 
-1. Abre el informe de examples en un navegador. En «Para probar» verás dos ideas. En «Consultar títulos, fechas y enlaces» están las fichas de origen. En la parte inferior puedes cambiar de producto, abrir un catálogo o copiar el pedido.
+1. Descarga [el informe visual de Perú](examples/Scalavle-Meta-Peru.html) con **Download raw file** y ábrelo en tu navegador. Selecciona **Ver análisis** para revisar los enlaces de cada anuncio. Marca dos o tres fichas con **Comparar** para verlas lado a lado. Desde **Nueva búsqueda** puedes preparar el pedido para tu agente o abrir una biblioteca.
 2. Abre skills/scalavle-ads/SKILL.md. Pega el contenido completo en un chat de Grok Bot, Claude o ChatGPT, o adjúntalo como instrucciones a un agente que pueda leer archivos. Este documento funciona por sí solo. La herramienta de búsqueda depende del acceso de cada agente. El ZIP contiene el proyecto completo y no necesita instalarse como una extensión de navegador.
 3. Pide una consulta nueva con el texto siguiente.
 
@@ -53,7 +99,7 @@ Un título muestra la oferta. No muestra cómo abre el video ni qué prenda apar
 | primer cuadro | Solo el fotograma inicial. No describe la apertura. |
 | metadatos | Solo título, página y fechas. La ficha queda por revisar. |
 
-La revisión se guarda en el archivo de notas dentro de `visual` y el informe la muestra en el bloque «Lo que se ve», con una etiqueta de evidencia por ficha. El programa rechaza una apertura sin nivel video. El video de terceros no se descarga ni se guarda. El analizador de video de la agencia se reserva para las piezas propias, porque admite enlaces de Drive, Dropbox o archivos directos y no fichas de bibliotecas.
+La revisión se guarda en el archivo de notas dentro de `visual` y el informe la muestra en el detalle de cada ID. El programa rechaza una apertura sin nivel video. El video de terceros no se descarga ni se guarda. El analizador de video de la agencia se reserva para las piezas propias, porque admite enlaces de Drive, Dropbox o archivos directos y no fichas de bibliotecas.
 
 En el piloto las 10 fichas siguen en nivel metadatos. Revisarlas es el siguiente paso pendiente.
 
