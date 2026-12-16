@@ -109,5 +109,41 @@ class Pruebas(unittest.TestCase):
         with self.assertRaises(ValueError):
             s.historial(serie,"mensual")
 
+    def test_informe_personalizado(self):
+        import json
+        i=self.c[0]["rows"][0]["id"]
+        notas={"Meta:PE:"+i:dict(precio=149,moneda="PEN",tipo_precio="Unidad")}
+        h=s.informe(self.c,notas,"Cliente A","Calzado")
+        d=json.JSONDecoder().raw_decode(h.split("const data=",1)[1])[0]
+        self.assertEqual((d["cliente"],d["categoria"]),("Cliente A","Calzado"))
+        a=next(a for g in d["grupos"] for a in g["ads"] if a["id"]==i)
+        self.assertEqual((a["precio"],a["moneda"],a["tipo_precio"]),(149,"PEN","Unidad"))
+        self.assertNotIn("Cliente A",s.informe(self.c,{}))
+        with self.assertRaises(ValueError):
+            s.informe(self.c,{i:dict(precio=-10)})
+
+    def test_evidencia_con_titulo_compartido(self):
+        ids=[x["id"] for x in next(g for g in s.agrupar(self.c,{}) if len(g["ads"])==3)["ads"]]
+        notas={ids[1]:dict(visual=dict(nivel="video",apertura="Saludo"))}
+        g=next(g for g in s.agrupar(self.c,notas) if len(g["ads"])==3)
+        self.assertEqual(g["ads"][1]["visual"]["apertura"],"Saludo")
+        self.assertNotIn("visual",g["ads"][0])
+        self.assertNotIn("visual",g["ads"][2])
+        self.assertNotIn("visual",next(r for r in self.c[0]["rows"] if r["id"]==ids[1]))
+
+    def test_portada_por_id(self):
+        from tempfile import TemporaryDirectory
+        import base64
+        i=self.c[0]["rows"][0]["id"]
+        with TemporaryDirectory() as tmp:
+            path=Path(tmp)/("Meta-PE-"+i+".png")
+            path.write_bytes(base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="))
+            html=s.informe(self.c,{},portadas=tmp)
+            self.assertEqual(html.count("data:image/png;base64,"),1)
+            self.assertNotIn("data:image/png;base64,",s.informe(self.c,{}))
+            path.write_bytes(b"texto")
+            with self.assertRaises(ValueError):
+                s.informe(self.c,{},portadas=tmp)
+
 if __name__=="__main__":
     unittest.main()
