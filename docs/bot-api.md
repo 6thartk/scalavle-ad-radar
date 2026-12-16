@@ -1,6 +1,6 @@
 # API para el bot de análisis
 
-El equipo pulsa **Analizar** en un cliente. La app crea un trabajo y envía un POST firmado a la URL de `RADAR_WEBHOOK_URL`. Si esa variable o `RADAR_PUBLIC_BASE_URL` no están definidas, el encargo no sale del servidor.
+El equipo pulsa **Analizar** en un cliente. La app crea un trabajo y envía un POST firmado a `RADAR_WEBHOOK_URL`. `results_api_base` es `RADAR_PUBLIC_BASE_URL`. Las dos tienen que ser `https`, y también hace falta `RADAR_BOT_TOKEN`. Si falta cualquiera, el formulario queda deshabilitado con «El análisis automático no está configurado» y no se envía nada.
 
 Esa URL no es un secreto. El secreto sí lo es: `RADAR_BOT_TOKEN`. No lo escribas en el repositorio. El bot lo usa para dos cosas: comprobar `X-Radar-Signature` en el encargo que recibe, y llamar a esta API con `Authorization: Bearer`.
 

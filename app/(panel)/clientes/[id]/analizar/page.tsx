@@ -4,6 +4,7 @@ import { enlaceMarcaValido } from "@/src/lib/bot.mjs";
 import { enlaceRed } from "@/src/lib/enlaces.mjs";
 import { exigirPagina } from "@/src/lib/sesion";
 import { tituloCliente } from "@/src/lib/titulo";
+import { configuracionAnalisis } from "@/src/lib/config.mjs";
 import { listarTrabajos } from "@/src/lib/trabajos";
 import { FormAnalisis, Reintentar } from "@/src/ui/FormAnalisis";
 import { Subnav } from "@/src/ui/Subnav";
@@ -31,7 +32,7 @@ export default async function AnalizarPage({ params }: { params: Promise<{ id: s
       <Subnav id={id} activo="analizar" />
       <h1>Analizar {cliente.nombre}</h1>
       <p className="lead">Pega el Instagram o Facebook de la marca. El bot investiga y devuelve el resumen, los conteos y los anuncios ganadores de otras referencias que encuentre.</p>
-      <FormAnalisis clienteId={id} enlaceInicial={enlaceInicial} />
+      <FormAnalisis clienteId={id} enlaceInicial={enlaceInicial} configurado={configuracionAnalisis() !== null} />
       {trabajos.length === 0 ? <p className="vacio">Todavía no hay análisis.</p> : null}
       <div className="grid">
         {trabajos.map((t) => (

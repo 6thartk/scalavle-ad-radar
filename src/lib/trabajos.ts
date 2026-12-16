@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { NOMBRE_TOKEN_BOT, basePublica, webhookAnalisis } from "./config.mjs";
+import { MENSAJE_SIN_ANALISIS, configuracionAnalisis } from "./config.mjs";
 import { crearReferencia, obtenerCliente } from "./datos";
 import { sql } from "./db";
 import { ErrorDatos, traducirError } from "./errores";
@@ -78,16 +78,19 @@ export async function obtenerTrabajo(id: string) {
   return filas[0] ? fila(filas[0]) : null;
 }
 
+function exigirConfiguracion() {
+  const cfg = configuracionAnalisis();
+  if (!cfg) throw new ErrorDatos(MENSAJE_SIN_ANALISIS);
+  return cfg;
+}
+
 async function despachar(trabajo: Trabajo, nombre: string) {
-  const secreto = (process.env[NOMBRE_TOKEN_BOT] ?? "").trim();
-  const url = webhookAnalisis();
-  const base = basePublica();
-  if (!secreto) throw new ErrorDatos("Falta RADAR_BOT_TOKEN en el servidor. El encargo no se envió.");
-  if (!url || !base) throw new ErrorDatos("Faltan RADAR_WEBHOOK_URL o RADAR_PUBLIC_BASE_URL. El encargo no se envió.");
-  await entregarAnalisis(cargaWebhook(trabajo, nombre, base), { secreto, url });
+  const cfg = exigirConfiguracion();
+  await entregarAnalisis(cargaWebhook(trabajo, nombre, cfg.base), { secreto: cfg.token, url: cfg.webhook });
 }
 
 export async function crearTrabajo(clienteId: string, valor: { enlace: string; pais: string; notas: string }) {
+  exigirConfiguracion();
   const cliente = await obtenerCliente(clienteId);
   if (!cliente) throw new ErrorDatos("No encuentro ese cliente.");
   const id = randomUUID();
@@ -109,6 +112,7 @@ export async function crearTrabajo(clienteId: string, valor: { enlace: string; p
 }
 
 export async function reintentarTrabajo(clienteId: string, id: string) {
+  exigirConfiguracion();
   const cliente = await obtenerCliente(clienteId);
   if (!cliente) throw new ErrorDatos("No encuentro ese cliente.");
   const filas = await sql<Record<string, unknown>>(

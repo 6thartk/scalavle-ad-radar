@@ -4,7 +4,7 @@ import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { enviar } from "./api";
 
-export function FormAnalisis({ clienteId, enlaceInicial }: { clienteId: string; enlaceInicial: string }) {
+export function FormAnalisis({ clienteId, enlaceInicial, configurado }: { clienteId: string; enlaceInicial: string; configurado: boolean }) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [pendiente, setPendiente] = useState(false);
@@ -37,18 +37,19 @@ export function FormAnalisis({ clienteId, enlaceInicial }: { clienteId: string; 
 
   return (
     <form onSubmit={onSubmit} className="campos">
+      {!configurado ? <p className="aviso ancho">El análisis automático no está configurado</p> : null}
       <label className="ancho">Enlace de la marca
-        <input name="enlace" type="url" required defaultValue={enlaceInicial} placeholder="https://instagram.com/marca o https://facebook.com/marca" />
+        <input name="enlace" type="url" required disabled={!configurado} defaultValue={enlaceInicial} placeholder="https://instagram.com/marca o https://facebook.com/marca" />
       </label>
       <label>País
-        <input name="pais" maxLength={2} defaultValue="PE" />
+        <input name="pais" maxLength={2} defaultValue="PE" disabled={!configurado} />
       </label>
       <label>Notas para el bot
-        <input name="notas" placeholder="Qué vende, qué quieres mirar" />
+        <input name="notas" placeholder="Qué vende, qué quieres mirar" disabled={!configurado} />
       </label>
       <p className="ayuda ancho">Analizar entrega el enlace a un bot que abre la marca en su navegador y escribe aquí el resumen, las búsquedas y los anuncios ganadores. Esta app no abre la biblioteca por su cuenta.</p>
       {error ? <p className="error ancho" role="alert">{error}</p> : null}
-      <div className="ancho"><button className="primary" disabled={pendiente}>{pendiente ? "Enviando…" : "Analizar"}</button></div>
+      <div className="ancho"><button className="primary" disabled={!configurado || pendiente}>{pendiente ? "Enviando…" : "Analizar"}</button></div>
     </form>
   );
 }

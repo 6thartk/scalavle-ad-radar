@@ -3,6 +3,7 @@ import { createHmac } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { cargaWebhook, enlaceMarcaValido, firmarEntrega, tokenBotCoincide, validarCierre, validarHallazgos, validarPedido, validarResumen } from "../../src/lib/bot.mjs";
+import { MENSAJE_SIN_ANALISIS, configuracionAnalisis } from "../../src/lib/config.mjs";
 import { leerTextoLimitado } from "../../src/lib/cuerpo.mjs";
 import { claveDeIntento } from "../../src/lib/limite.mjs";
 import { entregarAnalisis } from "../../src/lib/webhook.mjs";
@@ -70,6 +71,42 @@ test("el resumen y el cierre se validan", () => {
     pruebas: [{ control: "Prenda", variante: "Precio", indicador: "Pedidos pagados" }],
   });
   assert.equal(hallazgos.ok, true);
+});
+
+test("sin las tres variables https no hay envío", () => {
+  const previo = {
+    hook: process.env.RADAR_WEBHOOK_URL,
+    base: process.env.RADAR_PUBLIC_BASE_URL,
+    token: process.env.RADAR_BOT_TOKEN,
+  };
+  delete process.env.RADAR_WEBHOOK_URL;
+  delete process.env.RADAR_PUBLIC_BASE_URL;
+  delete process.env.RADAR_BOT_TOKEN;
+  try {
+    assert.equal(configuracionAnalisis(), null);
+    assert.equal(MENSAJE_SIN_ANALISIS, "El análisis automático no está configurado");
+    process.env.RADAR_WEBHOOK_URL = "http://hooks.ejemplo.test/analisis";
+    process.env.RADAR_PUBLIC_BASE_URL = "https://radar.ejemplo.test";
+    process.env.RADAR_BOT_TOKEN = "token";
+    assert.equal(configuracionAnalisis(), null);
+    process.env.RADAR_WEBHOOK_URL = "https://hooks.ejemplo.test/analisis";
+    process.env.RADAR_PUBLIC_BASE_URL = "nota-una-url";
+    assert.equal(configuracionAnalisis(), null);
+    process.env.RADAR_PUBLIC_BASE_URL = "https://radar.ejemplo.test/";
+    const cfg = configuracionAnalisis();
+    assert.ok(cfg);
+    assert.equal(cfg.webhook, "https://hooks.ejemplo.test/analisis");
+    assert.equal(cfg.base, "https://radar.ejemplo.test");
+  } finally {
+    for (const [clave, valor] of [
+      ["RADAR_WEBHOOK_URL", previo.hook],
+      ["RADAR_PUBLIC_BASE_URL", previo.base],
+      ["RADAR_BOT_TOKEN", previo.token],
+    ]) {
+      if (valor == null) delete process.env[clave];
+      else process.env[clave] = valor;
+    }
+  }
 });
 
 test("la carga del webhook trae la base de resultados y va firmada", async () => {
