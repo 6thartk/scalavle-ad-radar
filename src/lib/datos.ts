@@ -225,7 +225,13 @@ type ValorRef = {
   url: string;
 };
 
-export async function crearReferencia(clienteId: string, valor: ValorRef, imagen: { bytes: Uint8Array; mime: string } | null) {
+export async function crearReferencia(
+  clienteId: string,
+  valor: ValorRef,
+  imagen: { bytes: Uint8Array; mime: string } | null,
+  origen = "equipo",
+) {
+  const marca = origen === "bot" ? "bot" : "equipo";
   const id = randomUUID();
   await sql(
     `insert into referencias (
@@ -233,12 +239,12 @@ export async function crearReferencia(clienteId: string, valor: ValorRef, imagen
       hook, oferta, cta, notas, visto, inferido, nivel, ganador, por_que, por_que_texto, senales, url, origen, creado,
       captura, captura_mime
     ) values (
-      $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21::jsonb,$22,'equipo',$23,$24,$25
+      $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21::jsonb,$22,$23,$24,$25,$26
     )`,
     [
       id, clienteId, valor.anunciante, valor.libraryId, valor.pais, valor.consulta, valor.fechaInicio, valor.fechaRevision,
       valor.formato, valor.versiones, valor.hook, valor.oferta, valor.cta, valor.notas, valor.visto, valor.inferido,
-      valor.nivel, valor.ganador, valor.porQue, valor.porQueTexto, JSON.stringify(valor.senales), valor.url, hoyLima(),
+      valor.nivel, valor.ganador, valor.porQue, valor.porQueTexto, JSON.stringify(valor.senales), valor.url, marca, hoyLima(),
       imagen?.bytes ?? null, imagen?.mime ?? "",
     ],
   );

@@ -35,6 +35,7 @@ export default async function ClientePage({ params }: { params: Promise<{ id: st
         <Link className="card" href={`/clientes/${id}/busquedas`}><h2>Búsquedas</h2><p>{cliente.busquedas} guardadas. Enlaces listos para Meta, TikTok, Pinterest y YouTube.</p></Link>
         <Link className="card" href={`/clientes/${id}/referencias`}><h2>Anuncios ganadores</h2><p>{cliente.ganadores} con marca de ganador, de {cliente.referencias} fichas.</p></Link>
         <Link className="card" href={`/clientes/${id}/seguimiento`}><h2>Seguimiento semanal</h2><p>{cliente.series} series con cortes y comparación.</p></Link>
+        <Link className="card" href={`/clientes/${id}/analizar`}><h2>Analizar marca</h2><p>Un enlace de Instagram o Facebook, y el bot devuelve la investigación.</p></Link>
       </div>
       <details className="panel">
         <summary>Editar ficha</summary>

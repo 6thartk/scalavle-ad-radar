@@ -132,3 +132,5 @@ SCALAVLE_RADAR_GATE='un-codigo-solo-en-tu-entorno' npm run dev
 El código de acceso se define en el entorno del proceso. No lo guardes en el repositorio. Sin esa variable la aplicación permanece cerrada. En el alojamiento, el valor lo genera la publicación.
 
 Future Dreams e Intepa Perú quedan como clientes de ejemplo. Las fichas y la serie de pantalón baggy usan la muestra pública del repositorio para enseñar el seguimiento; no son una consulta nueva.
+
+Analizar marca envía el enlace a un bot y recibe el resultado por la API descrita en docs/bot-api.md. El token de ese canal es `RADAR_BOT_TOKEN` y no se guarda en el repositorio.

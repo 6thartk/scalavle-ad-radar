@@ -1,3 +1,4 @@
+import { leerBytesLimitados } from "./cuerpo.mjs";
 import { ErrorDatos } from "./errores";
 import { leerJson } from "./http";
 import { validarImagen } from "./imagen.mjs";
@@ -5,9 +6,14 @@ import { validarImagen } from "./imagen.mjs";
 export async function leerReferencia(req: Request) {
   const tipo = req.headers.get("content-type") || "";
   if (tipo.includes("multipart/form-data")) {
-    const n = Number(req.headers.get("content-length") || 0);
-    if (n > 2_200_000) throw new ErrorDatos("La ficha es demasiado grande.");
-    const form = await req.formData();
+    let bytes: Uint8Array;
+    try {
+      bytes = await leerBytesLimitados(req, 2_200_000);
+    } catch (error) {
+      throw new ErrorDatos(error instanceof Error ? error.message : "La ficha es demasiado grande.");
+    }
+    const copia = new Request(req.url, { method: "POST", headers: req.headers, body: Buffer.from(bytes) });
+    const form = await copia.formData();
     const archivo = form.get("captura");
     return {
       input: {

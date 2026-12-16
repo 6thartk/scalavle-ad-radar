@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { leerTextoLimitado } from "./cuerpo.mjs";
 import { ErrorDatos, logSafe, traducirError } from "./errores";
 import { origenPermitido } from "./origen.mjs";
 import { sesionValida } from "./sesion";
@@ -23,11 +24,13 @@ export function fallo(e: unknown) {
   return json({ error: "No se pudo completar la operación." }, 500);
 }
 
-export async function leerJson(req: Request) {
-  const n = Number(req.headers.get("content-length") || 0);
-  if (n > 1_000_000) throw new ErrorDatos("El envío es demasiado grande.");
-  const texto = await req.text();
-  if (texto.length > 1_000_000) throw new ErrorDatos("El envío es demasiado grande.");
+export async function leerJson(req: Request, maxBytes = 1_000_000) {
+  let texto = "";
+  try {
+    texto = await leerTextoLimitado(req, maxBytes);
+  } catch (error) {
+    throw new ErrorDatos(error instanceof Error ? error.message : "No pude leer el envío.");
+  }
   try {
     return JSON.parse(texto) as Record<string, unknown>;
   } catch {

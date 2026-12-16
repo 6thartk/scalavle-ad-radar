@@ -1,3 +1,6 @@
+/** Una sola cubeta. No se usa una dirección que el cliente pueda elegir. */
+export const CLAVE_PUERTA = "puerta";
+
 const cubos = new Map();
 const VENTANA = 10 * 60 * 1000;
 const TOPE = 30;

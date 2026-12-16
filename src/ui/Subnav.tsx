@@ -5,6 +5,7 @@ const ITEMS = [
   ["busquedas", "/busquedas", "Búsquedas"],
   ["referencias", "/referencias", "Anuncios ganadores"],
   ["seguimiento", "/seguimiento", "Seguimiento"],
+  ["analizar", "/analizar", "Analizar marca"],
 ] as const;
 
 export function Subnav({ id, activo }: { id: string; activo: (typeof ITEMS)[number][0] }) {

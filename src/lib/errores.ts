@@ -26,7 +26,7 @@ export function traducirError(e: unknown): string | null {
 
 export function logSafe(e: unknown) {
   const msg = e instanceof Error ? e.message : String(e);
-  if (/postgres:\/\/|DATABASE_URL|SCALAVLE_RADAR_GATE/i.test(msg)) {
+  if (/postgres:\/\/|DATABASE_URL|SCALAVLE_RADAR_GATE|RADAR_BOT_TOKEN/i.test(msg)) {
     console.error("Error interno. El detalle se omitió.");
     return;
   }
