@@ -1,5 +1,6 @@
 """Herramientas locales de Scalavle. Python 3.10+, solo biblioteca estándar."""
 import argparse
+import base64
 import json
 import math
 import re
@@ -129,6 +130,8 @@ def agrupar(cortes, notas):
                                               cuts=[],ads=[],estado="revisar",angulo="Ficha pendiente",
                                               motivo="Comprueba el producto y la pieza en la biblioteca.",
                                               prueba="",visual={"nivel":"metadatos"}))
+            # Mantener la evidencia de cada ID incluso con títulos repetidos.
+            a = dict(a)
             g["ads"].append(a)
             if j not in g["cuts"]:
                 g["cuts"].append(j)
@@ -137,7 +140,17 @@ def agrupar(cortes, notas):
                 if key in note:
                     g[key]=limpiar(note[key])
             if "visual" in note:
-                g["visual"]=visual(note["visual"])
+                a["visual"]=visual(note["visual"])
+                if len(g["ads"]) == 1:
+                    g["visual"]=a["visual"]
+            for k in ("resumen", "control", "variante", "indicador", "moneda", "tipo_precio"):
+                if note.get(k):
+                    a[k]=limpiar(note[k])
+            if note.get("precio") is not None:
+                precio = float(note["precio"])
+                if not math.isfinite(precio) or precio < 0:
+                    raise ValueError("Precio inválido.")
+                a["precio"] = precio
             if g["estado"] not in ESTADOS:
                 raise ValueError("Estado editorial inválido.")
     return sorted(grupos.values(), key=lambda g: (["probar","revisar","descartar"].index(g["estado"]),
@@ -216,11 +229,39 @@ def evaluar(gasto,compras,valor,cpa_max,roas_min,min_compras,min_gasto,cerrado=F
                 roas=round(roas,3) if roas is not None else None,estado=r)
 
 
-def informe(cortes,notas):
+def adjuntar_portadas(grupos, carpeta):
+    """Carga local explícita por ID. No descarga creatividades."""
+    root = Path(carpeta).resolve(strict=True)
+    if not root.is_dir():
+        raise ValueError("Indica una carpeta de portadas.")
+    for grupo in grupos:
+        for ad in grupo["ads"]:
+            if not re.fullmatch(r"[a-zA-Z0-9_-]{1,120}",ad["id"]):
+                continue
+            nombre = f'{grupo["platform"]}-{grupo["country"]}-{ad["id"]}'
+            for ext, mime in (("webp","webp"),("png","png"),("jpg","jpeg"),("jpeg","jpeg")):
+                ruta = root / (nombre+"."+ext)
+                if not ruta.is_file() or ruta.is_symlink():
+                    continue
+                if ruta.stat().st_size > 5*1024*1024:
+                    raise ValueError(f"Reduce {ruta.name} a menos de 5 MB.")
+                raw = ruta.read_bytes()
+                if not (raw.startswith(b"\xff\xd8") if mime=="jpeg" else
+                        raw.startswith(b"\x89PNG\r\n\x1a\n") if mime=="png" else
+                        raw.startswith(b"RIFF") and raw[8:12]==b"WEBP"):
+                    raise ValueError(f"Revisa el formato de {ruta.name}.")
+                ad["portada"] = "data:image/"+mime+";base64,"+base64.b64encode(raw).decode("ascii")
+                break
+
+
+def informe(cortes,notas,cliente="",categoria="",portadas=None):
     if len({c['date'] for c in cortes})>1:
         raise ValueError("Separa los cortes de fechas distintas. Usa comparar para el seguimiento.")
     datos = {"cortes":[{k:v for k,v in c.items() if k!="rows"} | {"n":len(c["rows"])} for c in cortes],
              "grupos":agrupar(cortes,notas)}
+    datos.update(cliente=limpiar(cliente), categoria=limpiar(categoria))
+    if portadas:
+        adjuntar_portadas(datos["grupos"], portadas)
     s=json.dumps(datos,ensure_ascii=False,allow_nan=False).replace("<",r"\u003c").replace(">",r"\u003e")
     return (BASE/"informe.html").read_text(encoding="utf8").replace("__DATOS__",s)
 
@@ -230,7 +271,10 @@ def main():
     subs=p.add_subparsers(dest="accion",required=True)
     r=subs.add_parser("informe",help="Genera un informe HTML de las fichas obtenidas por el agente.")
     r.add_argument("archivo")
-    r.add_argument("--notas")
+    r.add_argument("--notas", help="Por ID, admite precio numérico, moneda, tipo_precio, visual, resumen, control, variante e indicador.")
+    r.add_argument("--cliente",default="",help="Nombre del cliente para el encabezado y los guardados.")
+    r.add_argument("--categoria",default="",help="Línea o categoría de producto.")
+    r.add_argument("--portadas",help="Carpeta de imágenes autorizadas, p. ej. Meta-PE-123.jpg (PNG, JPG o WebP).")
     r.add_argument("--salida",default="informe.html")
     c=subs.add_parser("comparar",help="Contrasta dos cortes con los mismos filtros.")
     c.add_argument("antes")
@@ -249,7 +293,7 @@ def main():
             out=Path(a.salida)
             if out.suffix.lower()!=".html" or out.resolve()==BASE/"informe.html":
                 raise ValueError("Elige otro destino .html.")
-            out.write_text(informe(normalizar(leer(a.archivo)),leer(a.notas) if a.notas else {}),encoding="utf8")
+            out.write_text(informe(normalizar(leer(a.archivo)),leer(a.notas) if a.notas else {},a.cliente,a.categoria,a.portadas),encoding="utf8")
             print(out)
             return
         if a.accion=="seguimiento":
