@@ -1,52 +1,366 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scalavle · Investigación de anuncios</title>
-<style>
-*{box-sizing:border-box} body{margin:0;background:#f4f6fa;color:#101d35;font:15px/1.5 system-ui,-apple-system,sans-serif}header{background:#07142e;color:white}main,.top{max-width:1130px;margin:auto;padding:0 32px}.top{padding-top:23px;padding-bottom:32px}.logo,.line,.meta,nav,.end{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{padding-bottom:20px;border-bottom:1px solid #253553;font-size:12px;color:#b9c8dc;letter-spacing:1.1px}.logo strong{font-size:17px;letter-spacing:2px;color:white}.logo i{display:inline-block;width:8px;height:12px;transform:skew(-25deg);background:#2bb5ff;margin:0 10px 0 4px;box-shadow:5px 0 #3376ce}
-h1{font-size:clamp(30px,4.2vw,50px);line-height:1.12;letter-spacing:-.05em;margin:25px 0 10px}p{margin:6px 0 10px}header p{color:#c4d1e6;max-width:735px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.cuts{margin-top:23px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}.cut{border-left:3px solid #35bcff;background:#102344;padding:14px 18px;border-radius:0 9px 9px 0}.cut b{font-size:21px}.cut small{display:block;font-size:13px;color:#bbd3ec}.cut a{color:#8cdaff}a{color:#055f96;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}main{padding-top:26px;padding-bottom:36px}nav{justify-content:flex-start;gap:7px;margin:0 0 18px}button,input,select{font:inherit;border:1px solid #cdd7e4;border-radius:8px;padding:9px 13px;background:white;color:inherit;min-width:0}button{cursor:pointer;font-weight:600;font-size:14px}button:hover{border-color:#2680ae}button[aria-pressed=true],.primary{background:#0a1a3f;color:white;border-color:#0a1a3f}#q{margin-left:auto;min-width:190px}article,.again{border:1px solid #dce3ee;background:white;border-radius:14px;padding:21px;min-width:0;overflow-wrap:anywhere}article{display:flex;flex-direction:column}.meta{font-size:12px;color:#52637b}.tag{padding:4px 9px;font-weight:650;border-radius:5px;background:#eef1f7;color:#4e5b6d}.probar{background:#d6f5ec;color:#0c624e}.descartar{background:#fae6e6;color:#883d39}.visto{background:#e2ecff;color:#1d4a9c}.meta span:last-child{flex-basis:100%}.seen{border-left:3px solid #9db8e8;padding:4px 12px;margin:2px 0 14px;font-size:13px}.seen b{display:block;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:#3a5688;margin-bottom:3px}.seen i{font-style:normal;font-weight:650;color:#3d4f6b}h2,h3{line-height:1.22;letter-spacing:-.03em;margin:16px 0 7px;font-size:24px}h3{font-size:19px}article .brand{font-weight:650;color:#295070;font-size:14px}article p{font-size:14px}.brief{background:#eff7fd;padding:12px 14px;border-radius:8px;margin:3px 0 16px;font-size:14px}.brief b{color:#0b577c;display:block;font-size:12px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}.end{padding-top:12px;border-top:1px solid #e0e6f0;margin-top:auto;font-size:14px}.end small{color:#647083}details{margin-top:12px}summary{cursor:pointer;color:#536780;font-weight:600;font-size:13px}.row{font-size:13px;padding:9px 0;border-bottom:1px solid #edf1f6}.note{font-size:13px;color:#50617b;max-width:945px;margin:18px 0 22px}.again h2{margin-top:0}.again p{font-size:14px;color:#485a72}.again .line{justify-content:flex-start}.again input{flex:1}#country{max-width:80px;text-transform:uppercase}#term{min-width:170px}textarea{margin:12px 0 0;width:100%;resize:vertical;min-height:130px;padding:14px;line-height:1.5;font:14px/1.5 system-ui;border:1px solid #dce3ee;border-radius:8px;color:#1c3251}small{font-size:12px}#notice{color:#126040}footer{margin-top:22px;font-size:12px;color:#52637b}
-@media(max-width:730px){.grid{grid-template-columns:1fr}main,.top{padding-left:16px;padding-right:16px}#q{margin:4px 0 0;width:100%}button{padding:8px 10px}article,.again{padding:16px}.again .line>*{flex-grow:1}.logo{letter-spacing:.4px}}@media print{nav,.again{display:none}.top,.cut,header,.cut small,.logo strong,header p,.logo{color:#101d35;background:white}article{break-inside:avoid}}
-</style></head><body>
-<header><div class="top"><div class="logo"><strong><i></i>SCALAVLE</strong><span id="fecha"></span></div><h1>Referencias para probar</h1><p id="intro"></p><section class="grid cuts" id="cuts"></section></div></header>
-<main><nav id="tabs" aria-label="Filtrar por decisión"><input id="q" type="search" placeholder="Filtrar por marca o ángulo" aria-label="Filtrar por marca o ángulo"></nav><div class="grid" id="cards" aria-live="polite"></div>
-<p class="note">Cada ficha agrupa títulos idénticos de una misma página. La etiqueta de evidencia indica si se vio el video, la imagen, el primer cuadro o solo los metadatos. Los anuncios sin título quedan separados. Las fechas Unix se muestran en hora de Lima. Los totales estimados pueden solaparse. Las recomendaciones se basan en los datos que aparecen en la ficha y requieren comprobar la pieza y las condiciones de la oferta.</p>
-<section class="again"><h2>Investiga otro producto</h2><p>Abre la fuente o copia el pedido para tu agente. Solo Meta recibe la búsqueda en el enlace. En los demás portales, aplica el filtro de producto o anunciante que esté disponible.</p>
-<div class="line"><input id="term" aria-label="Producto o marca" placeholder="Producto o marca" maxlength="100"><input id="country" maxlength="2" aria-label="Código de país" title="País en dos letras"><select id="source" aria-label="Plataforma"><option>Meta</option><option>TikTok</option><option>Pinterest</option><option>YouTube</option></select><a id="portal" target="_blank" rel="noopener noreferrer">Abrir fuente ↗</a><button class="primary" id="copy">Copiar pedido</button></div>
-<textarea id="prompt" readonly aria-label="Pedido para el agente"></textarea><small id="notice" role="status"></small></section>
-<footer>Scalavle · Informe local de investigación creativa. Los enlaces externos pueden cambiar. Este archivo conserva el corte indicado y no se actualiza en segundo plano.</footer></main>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1c46">
+<meta name="referrer" content="no-referrer">
+<title>Scalavle Ad Radar · Informe creativo</title>
+<style>:root{--ink:#0c1831;--muted:#627088;--blue:#185afa;--line:#dfe5ef;--base:#f6f8fc;--green:#10ba85;--orange:#f2a008;--red:#de6371;--main:Inter,system-ui,sans-serif;--title:var(--main);--sheet:none}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}html{scroll-padding:100px}body{background:var(--base);color:var(--ink);font:14px/1.5 var(--main);-webkit-font-smoothing:antialiased}body.locked{overflow:hidden}a,button{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0;font-weight:700}button,a{transition:background .18s,color .18s,box-shadow .18s,transform .18s,border-color .18s}a:hover{color:var(--blue)}button:disabled{opacity:.45;cursor:default}input,textarea,select{min-width:0;max-width:100%}svg{flex:none;display:block}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #6dc4ff;outline-offset:3px}[hidden]{display:none!important}
+.wrap{width:min(90.6%,1410px);margin:auto}.row,.between,.left{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.left{justify-content:flex-start}.subtle{color:var(--muted)}.small{font-size:12px}.strong{font-weight:700}.cap{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.top{background:white;border-bottom:1px solid var(--line)}.bar{height:75px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.brand{gap:10px;justify-self:start;align-items:center}.word{font:700 21px/1 var(--title);letter-spacing:-1.05px}.product{font:400 15px/21px var(--main);letter-spacing:-.5px;border-left:1px solid #cdd5e2;padding-left:13px;margin-left:4px;color:#55647b}.tabs{align-self:stretch;display:flex;gap:32px}.tab{position:relative;font-size:13px;gap:8px;color:#64738a;font-weight:400}.tab.active,.tab:hover{color:var(--blue)}.tab.active{font-weight:700}.tab.active:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--blue);border-radius:2px}.counter{font-size:11px;font-weight:700;background:#edf0f6;min-width:19px;padding:1px 5px;border-radius:6px;color:#475572}.actions{justify-self:end;gap:9px}.btn,.square,.searchbar,.input{border:1px solid var(--line);border-radius:10px;background:#fff;height:40px;font-size:13px;box-shadow:0 1px 2px #091a3805}.btn{padding:0 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;white-space:nowrap}.square{width:40px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}.btn:hover,.square:hover,.segment button:hover{background:#edf3ff;color:var(--blue);border-color:#c8d9ff}.primary{background:var(--blue);border-color:var(--blue);color:white;box-shadow:0 3px 6px #1151f01c}.primary:hover{background:#0848dc;color:white;border-color:#0848dc;box-shadow:0 4px 12px #1c5efa33;transform:translateY(-1px)}.hero{isolation:isolate;overflow:hidden;position:relative;border-radius:21px;background:radial-gradient(ellipse 45% 190% at 74% 70%,#0c4291 0%,#0b2661 40%,transparent 80%),linear-gradient(114deg,#09142c,#0b1d49 72%,#071839);margin-top:26px;padding:30px 37px 31px;color:white}.hero:before{position:absolute;inset:0;background:radial-gradient(circle,#7dbeff46 .8px,transparent 1.1px) 0 0/16px 16px;content:"";mask-image:linear-gradient(90deg,transparent 27%,#0008 53%,black 95%);z-index:-2}.hero-info{position:relative;z-index:1;pointer-events:none;width:54%}.hero .cap{color:#78daff;font-size:10.5px;letter-spacing:.16em}.hero .cap:before{content:'';display:inline-block;background:#37c9ff;width:19px;height:2px;margin-right:9px;vertical-align:middle}.hero h1{font:700 clamp(37px,3.42vw,57px)/1.14 var(--title);letter-spacing:-.055em;margin:9px 0 11px}.context{color:#d0ddf3;display:flex;align-items:center;gap:11px;font-size:13px;flex-wrap:wrap}.context span{display:flex;align-items:center;gap:7px}.flag{display:block;width:18px;height:12px;border-radius:2px;background:linear-gradient(90deg,#f04254 33.33%,white 33.33% 66.67%,#f04254 66.67%)}.context em{width:3px;height:3px;border-radius:50%;background:#7489ab}.stats{display:flex;gap:0;margin-top:26px;align-items:center}.stat{display:flex;align-items:baseline;gap:8px;white-space:nowrap;position:relative;padding:0 21px}.stat:before{content:'';width:1px;position:absolute;height:23px;top:50%;transform:translateY(-50%);left:0;background:#ffffff30}.stat:first-child{padding-left:0}.stat:first-child:before{display:none}.stat b{font:700 27px/1.22 var(--title);letter-spacing:-1px}.stat span{color:#c5d4ee;font-size:13px}.stat:last-child b{color:#63dcff}
+.scanner{position:absolute;top:50%;left:75%;transform:translate(-50%,-50%);width:510px;height:510px}.disc,.sweep,.axis{position:absolute;inset:0;border-radius:50%;pointer-events:none}.disc{background:repeating-radial-gradient(circle,#50bef227 0 1px, transparent 1.5px 52px);mask-image:radial-gradient(closest-side,black 75%,#0003);transform:scale(1.58)}.axis{inset:-30%;background:repeating-conic-gradient(#71cbff26 0deg .15deg,transparent .18deg 30deg);mask-image:radial-gradient(closest-side,#000 45%,transparent)}.sweep{background:conic-gradient(from 0deg,transparent 242deg,#0c88ff24 300deg,#00c0ff64 350deg,#53d2ffaa 359.3deg,#9fddff 360deg);mask-image:radial-gradient(closest-side,#000 11%,#000c 53%,transparent);transform:rotate(59deg);animation:scan 23s linear infinite}.rim{position:absolute;inset:calc(50% - 185px);border:1px solid #73ddff59;border-radius:100%;background:repeating-conic-gradient(#89d5ff9c 0deg .35deg,transparent .4deg 3deg);mask-image:radial-gradient(closest-side,transparent 95%,#000 95%)}.core{width:12px;height:12px;background:#d7ffff;border:2px solid #54f1ff;border-radius:50%;position:absolute;top:calc(50% - 6px);left:calc(50% - 6px);box-shadow:0 0 0 10px #59dcff26,0 0 0 22px #37d9ff13,0 0 40px 13px #0095ff}.speck{width:5px;height:5px;border-radius:50%;background:#5cd3ff;box-shadow:0 0 8px 2px #00a6ff;position:absolute;top:var(--y);left:var(--x)}@keyframes scan{to{transform:rotate(419deg)}}.scene{width:100%;height:100%;position:relative}.orb{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border-radius:17px;width:53px;height:53px;color:white;background:linear-gradient(145deg,#ffffff25,#ffffff09),#081d4ecc;box-shadow:0 8px 25px #010c293b,inset 0 1px 2px #ffffff17;border:1px solid #89c9ff62;backdrop-filter:blur(9px)}.orb:first-of-type{background:white;color:#0163fb;width:64px;height:64px;border-radius:19px;box-shadow:0 0 0 6px #ffffff0f,0 4px 22px #418ef297}.orb:hover,.orb:focus-visible{transform:translate(-50%,-50%) scale(1.09);box-shadow:0 4px 30px #00bbff8a}.orb:after{content:'';position:absolute;bottom:-3px;right:-3px;width:10px;height:10px;background:#25d9af;border-radius:100%;border:2px solid #102e69}.orb.wait:after{display:none}.sourceKey{position:absolute;bottom:20px;right:22px;color:#e8f6ff;gap:5px;font-size:11.5px;background:#04103165;border:1px solid #90d8ff34;font-weight:400;padding:6px 10px;border-radius:18px}.sourceKey:hover{background:#ffffff29}
+main{padding-bottom:90px}.galleryhead{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:29px 0 18px}.galleryhead h2,.panel h2{font:700 25px/1.25 var(--title);letter-spacing:-.95px}.galleryhead h2{display:flex;align-items:center;gap:11px}.tools{display:flex;align-items:center;gap:10px}.searchbar{display:flex;align-items:center;gap:9px;padding:0 11px;width:clamp(235px,22vw,335px);color:#8392a7}.searchbar input{border:0;background:none;outline:none;width:100%;height:100%;font-size:13px;color:var(--ink)}.searchbar:focus-within{border-color:#8eacff;box-shadow:0 0 0 3px #165dff10}.searchbar input::placeholder{color:#8391a8}.kbd{border:1px solid #e0e7ef;border-radius:4px;padding:0 5px;font-size:11px}.segment{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:white;gap:1px}.segment button{width:33px;height:32px;border-radius:6px;color:#8190a7}.segment button.chosen,.btn.chosen{background:#e9f0ff;color:var(--blue)}.filters{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:19px}.filters .scroller{display:flex;gap:7px;overflow:auto;scrollbar-width:none}.scroller::-webkit-scrollbar{display:none}.pill{border:1px solid #dfe5ee;border-radius:30px;padding:7px 14px;color:#485571;font-size:12.5px;font-weight:400;background:white;gap:8px;white-space:nowrap}.num{font-variant-numeric:tabular-nums;color:#79859b;font-size:12px}.pill.sel{background:var(--ink);border-color:var(--ink);color:white}.sel .num{color:#c2cee4}.pill:not(.sel):hover{border-color:#a8bace}.dot{height:7px;width:7px;border-radius:50%;display:inline-block;flex:none;background:var(--dot)}.probar{--dot:var(--green);--tint:#e1f9ee;--fore:#087359}.revisar{--dot:var(--orange);--tint:#fff1d8;--fore:#885610}.descartar{--dot:var(--red);--tint:#ffebee;--fore:#af3349}.help{font-size:12px;font-weight:400;color:var(--muted);gap:6px}.help:hover{color:var(--blue)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}.card,.sourcecard{position:relative;border:1px solid #e0e5ec;background:white;border-radius:17px;box-shadow:0 3px 10px #0d245005,0 1px 3px #0d245005;overflow:hidden;transition:.22s;min-width:0;display:flex;flex-direction:column}.card:hover,.card:focus-within{border-color:#b7c9ed;box-shadow:0 12px 28px #0e2c6010;transform:translateY(-3px)}.card.picked{box-shadow:0 0 0 2px #175bff;border-color:#175bff}.media{width:100%;isolation:isolate;position:relative;aspect-ratio:1.23;overflow:hidden;background:#e9edf5}.poster{position:absolute;inset:0;margin:auto;overflow:hidden;pointer-events:none}.tile{position:absolute;top:0;left:0;width:100%;aspect-ratio:1;background:var(--sheet) var(--left) var(--top)/303% 303%;transform:translateY(var(--crop,0%));transition:scale .45s}.card:hover .tile{scale:1.045}.media .poster:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#04112b66,transparent 25%,transparent 75%,#0b163120)}.media .status,.pin,.illTag,.stack{position:absolute;z-index:1}.status{display:inline-flex;align-items:center;gap:6px;background:var(--tint);color:var(--fore);font-weight:700;font-size:11px;line-height:1.35;border-radius:8px;padding:6px 9px;white-space:nowrap}.media .status{top:13px;left:13px;box-shadow:0 1px 3px #0616340a}.pin{top:11px;right:11px;background:#07142755;box-shadow:inset 0 0 0 1px #ffffff50;backdrop-filter:blur(8px);width:34px;height:34px;border-radius:50%;color:white;z-index:4}.pin.on,.pin:hover{background:white;color:var(--blue)}.illTag,.stack{bottom:12px;left:14px;color:white;display:flex;align-items:center;gap:5px;font-size:11px;text-shadow:0 1px 4px #0003}.stack{right:10px;left:auto;font-size:11px;background:#0c172b99;padding:3px 7px;border-radius:5px}.content{display:flex;flex-direction:column;flex:1;min-width:0;padding:16px 17px 0}.brandline{display:flex;align-items:center;gap:7px;line-height:1.4;font-size:13px;color:#42506a}.brandline .brandname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brandline a{margin-left:auto;display:flex;align-items:center;position:relative;z-index:3;color:#73819b}.brandline a:hover{color:var(--blue)}.angle{font:700 19px/1.22 var(--title);letter-spacing:-.65px;margin:8px 0 5px;overflow-wrap:anywhere}.angle button:after{content:'';position:absolute;inset:0;z-index:2}.angle button{display:block;font:inherit;letter-spacing:inherit;text-align:left}.offer{font-size:13px;line-height:1.45;color:#63718a;margin-bottom:15px}.cardfoot{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:auto;border-top:1px solid #eaeef4;padding:11px 0}.view{display:flex;align-items:center;gap:6px;color:var(--blue);font-weight:700;font-size:12.5px}.pick{position:relative;z-index:3;color:#718099;height:26px;font-size:12px;font-weight:400;gap:6px;padding:0 2px}.pick:hover,.picked .pick{color:var(--blue)}.check{width:14px;height:14px;border-radius:4px;display:grid;place-items:center;border:1.5px solid #acb7c9;background:white}.picked .check{background:var(--blue);color:white;border-color:var(--blue)}.gridnote{margin:19px 0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px}.gridnote button{font-size:inherit;color:var(--blue)}
+.cards.list{grid-template-columns:1fr;gap:10px}.list .card{display:grid;grid-template-columns:148px 1fr;align-items:center;padding:12px;gap:16px;border-radius:13px}.list .media{height:94px;border-radius:10px;position:static;isolation:auto}.list .poster{position:relative;border-radius:9px;overflow:hidden}.list .content{padding:0;display:grid;align-items:center;grid-template-columns:1.1fr 1.4fr 1.2fr 115px;gap:13px;margin-right:220px}.list .status{left:auto;right:85px;top:calc(50% - 13px)}.list .pin{right:20px;top:calc(50% - 17px);background:#edf3ff;color:var(--blue)}.list .angle{font-size:16px}.list .offer,.list .cardfoot,.list .angle{margin:0}.list .cardfoot{border:0;justify-content:flex-end;padding:0}.list .view,.list .stack{display:none}.list .illTag{bottom:18px;left:21px}.list .brandline a{margin-left:0}.list .media{width:auto;aspect-ratio:auto}.list .tile{transform:translateY(calc(var(--crop,0%) * 1.5))}
+.placeholder{display:grid;place-items:center;background:linear-gradient(143deg,#2b4058,#121f33);color:white;gap:12px}.placeholder svg{width:35%;height:55%;opacity:.55}.empty{grid-column:1/-1;padding:52px 20px;background:white;border:1px dashed #d0d8e6;text-align:center;border-radius:17px}.empty svg{margin:0 auto 14px;color:#7c91ac}.empty h3{font:700 21px var(--title)}.empty p{color:var(--muted);margin:8px auto 17px}.dock{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);border-radius:16px;background:#0b1b39;color:white;box-shadow:0 12px 35px #001a5040;z-index:9;padding:11px 15px 11px 19px;gap:17px;display:flex;align-items:center;white-space:nowrap;font-size:13px}.dock .btn{height:35px}.dock .reset{font-size:12px;color:#b9c6da}.dock .reset:hover{color:white}.pop{background:#081835;border:1px solid #b8dfff4a;padding:12px 18px;font-size:13px;color:white;border-radius:12px;box-shadow:0 10px 30px #00163020;max-width:min(94%,450px);position:fixed;z-index:41;left:50%;transform:translateX(-50%);bottom:98px;width:max-content}
+.overlay{position:fixed;background:#05112b65;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);padding:20px}.panel{width:min(100%,590px);position:relative;background:white;box-shadow:0 17px 65px #01133640;border-radius:20px;overflow:auto;max-height:min(94dvh,1100px);overscroll-behavior:contain;animation:in .22s ease}.panel:focus{outline:none}.panel.wide{width:min(100%,1070px)}.panel.wide2{width:min(100%,890px)}.panelHeader{position:sticky;top:0;z-index:5;padding:20px 25px 16px;background:#fffffff5;backdrop-filter:blur(12px);border-bottom:1px solid #e9ecf1}.panelHeader h2{font-size:21px;letter-spacing:-.6px}.panelHeader .square{width:33px;height:33px;border-radius:50%;box-shadow:none}.inside{padding:22px 25px 25px}.panel section+section{margin-top:18px}.panel section h3,.panel h4,.sidehead{margin:0 0 8px;font-weight:700;font-size:14px}.panel p{font-size:14px;line-height:1.6;color:#526177}.panel p+p{margin-top:9px}.panel .hint,.hint{font-size:12px;color:var(--muted);line-height:1.55}.panel .caption{font-size:12px;color:#526177;margin-top:10px}.note,.test{border-radius:12px;background:#f3f6fc;padding:14px 16px;margin-top:16px;color:#39506c;font-size:13px;line-height:1.6}.test{color:#17467b;background:#edf5ff}.test .cap{display:flex;align-items:center;color:#165add;gap:6px;margin-bottom:6px}.detailGrid{display:grid;grid-template-columns:40% 1fr;gap:25px}.detailGrid .media{border-radius:12px;aspect-ratio:1.01}.detailGrid .media .tile{transform:none}.detailGrid .media .illTag{font-weight:700}.detailGrid aside,.detailGrid section{min-width:0}.detailGrid .brandline{margin-bottom:9px;font-weight:700;font-size:15px}.detailGrid h3.huge{font:700 25px/1.2 var(--title);margin-bottom:10px;letter-spacing:-.7px}.defrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;font-size:12.5px;color:#5b6b83;border-bottom:1px solid #e7ecf4}.defrow strong{text-align:right;font-weight:700;color:var(--ink)}.refs{border-top:1px solid #e0e6ef;margin-top:16px}.ref{padding:13px 0 3px;color:#364966;font-size:13px}.ref+.ref{border-top:1px solid #e8ecf2;margin-top:9px}.ref a{color:var(--blue);display:inline-flex;font-weight:700;align-items:center;gap:5px;overflow-wrap:anywhere;word-break:break-word}.ref p{font-size:12.5px;margin:4px 0 3px;overflow-wrap:anywhere}.panelFoot{margin-top:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.fill{width:100%}.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:14px}.formGrid label,.field{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:#42506a}.span{grid-column:1/-1}.input,textarea{width:100%;padding:0 12px;font-weight:400;font-size:14px;color:var(--ink)}textarea.input{padding:12px;min-height:135px;resize:vertical;font-size:13px}.note textarea{margin-top:8px}.circles{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}.circles .btn{gap:6px;flex:auto;padding:0 9px;font-size:12px}.circles .btn.chosen{box-shadow:0 0 0 1px var(--blue)}.sourcecard{padding:20px;gap:10px;overflow:visible}.sourceMark{width:48px;height:48px;border:1px solid #e6ebf2;background:#f7f9fd;display:grid;place-items:center;border-radius:13px}.sourcecard h3{font:700 20px var(--title);letter-spacing:-.5px}.sourcecard .btn{margin-top:auto}.sourcecard p{font-size:13px;color:var(--muted)}.sourcecard .line{border-top:1px solid #e6eaf2;padding-top:9px;font-size:13px}.sourcecard .line a{display:flex;align-items:center;gap:5px;color:var(--blue);font-weight:700}.sourcecard .line p{margin-top:4px;font-size:12px}.sourceinfo{margin-bottom:20px;color:var(--muted)}.comparetable{overflow:auto}.ctable{border-collapse:collapse;width:100%;table-layout:fixed}.ctable td,.ctable th{vertical-align:top;text-align:left;padding:13px 14px;border-bottom:1px solid #e6ebf3;font-size:13px;color:#35465e;overflow-wrap:anywhere}.ctable th{width:138px;font-size:12px;color:var(--muted);padding-left:0}.ctable .media{aspect-ratio:1.38;border-radius:11px;margin-bottom:10px}.ctable .angle{font-size:15px}.ctable td{min-width:185px}.ctable .brandline{margin-top:7px}.ctable tr:last-child>*{border:0}.ctable a{display:inline-flex;gap:5px;align-items:center;color:var(--blue);font-weight:700}.ctable tr:nth-child(odd):not(:first-child){background:#f7f9fc}.ctable tr:nth-child(odd) th{padding-left:9px}.mobileText{display:none}.closeIcon{flex:none}.tip{display:inline-flex;font-size:12px;color:var(--muted);gap:5px;align-items:center}.hint b{color:var(--ink)}.changed{background:#e7f6ff;border-radius:50%;width:18px;height:18px;color:#165dff;display:grid;place-items:center;font-size:10px}.panel .asideTab{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0 0}.tight{gap:7px}.link-blue{font-weight:700;color:var(--blue);font-size:13px}.side-buttons{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin-top:21px}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(min-width:1600px){.hero{padding:40px 46px}}@media(max-width:1200px){.wrap{width:93%}.cards{gap:14px}.angle{font-size:17px}.content{padding:14px 14px 0}.pick{font-size:11.5px}.scanner{width:470px;height:470px}.tabs{gap:23px}.list .content{margin-right:170px;grid-template-columns:.9fr 1fr 1fr auto}.list .status{right:65px}.list .pin{right:15px}.sourceKey{right:15px;bottom:13px}.list .card{grid-template-columns:125px 1fr}.hero{padding-left:32px}}
+@media(max-width:1060px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.sourcecards{grid-template-columns:1fr 1fr}.product{display:none}.tab,.btn{font-size:12px}.tabs{gap:17px}.hero-info{width:65%}.scanner{left:76%;width:408px;height:408px}.stat{padding:0 13px}.stat b{font-size:24px}.stats{margin-top:22px}.sourceKey{display:none}.list .content{grid-template-columns:1fr 1fr;margin-right:170px;gap:5px 15px}.list .angle{margin:0}.list .cardfoot{justify-content:start}.sourcecard{padding:17px}}
+@media(max-width:830px){.bar{grid-template-columns:auto auto 1fr;gap:24px}.word{font-size:18px}.brand{gap:7px}.tab{font-size:12px;gap:5px}.bar .actions .square{display:none}.primary{padding:0 10px}.galleryhead{flex-wrap:wrap;gap:14px}.filters{flex-wrap:wrap;gap:12px}.tabs{gap:13px}.hero-info{width:68%}.hero{padding:26px 22px}.scanner{left:79%;width:365px;height:365px}.orb,.orb:first-of-type{width:42px;height:42px;border-radius:12px}.orb svg{width:24px}.stat{flex-direction:column;gap:0;padding:0 18px}.stat span{font-size:12px}.card .view,.pick{font-size:11.5px}.help{font-size:11px}.list .card{grid-template-columns:115px minmax(0,1fr)}.galleryhead h2{font-size:22px}.searchbar{width:215px}.angle{font-size:16px}.offer{font-size:12px}.content{padding:12px 11px 0}.cardfoot{padding:8px 0}.cards{gap:12px}.media .status{top:9px;left:9px;font-size:10px;padding:5px 7px}.pin{width:30px;height:30px;right:8px;top:8px}.list .media .status{top:calc(50% - 13px);left:auto}.ctable th{width:105px}.ctable{min-width:580px}.ctable.three{min-width:785px}.context{gap:8px}}
+@media(max-width:740px){.bar{height:auto;display:flex;flex-wrap:wrap;gap:0;justify-content:space-between;padding-top:12px}.bar .actions .square{display:flex}.tabs{order:3;width:100%;height:45px;gap:0;margin-top:6px;justify-content:space-around}.tab{flex:1;gap:7px}.actions .btn,.actions .square{height:36px}.actions .square{width:36px}.brand .product{display:inline;font-size:13px;padding-left:8px;margin-left:2px}.bar .word{font-size:19px}.wrap{width:calc(100% - 32px)}.hero{margin-top:16px;border-radius:17px;padding:20px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .cap{font-size:9px}.hero h1{font-size:32px}.context{font-size:12px}.galleryhead{margin:22px 0 14px}.tools{width:100%;gap:7px}.tools .searchbar{width:auto;flex:1;min-width:0}.filters{margin-bottom:12px}.pill{font-size:11.5px;gap:6px;padding:7px 11px}.list .card{grid-template-columns:102px minmax(0,1fr);padding:9px;gap:13px}.list .content{display:flex;gap:4px;margin:0 26px 0 0;align-items:flex-start}.list .offer{display:none}.list .cardfoot{padding:0;justify-content:start}.list .brandline{font-size:12px;width:100%}.list .brandline a{display:none}.list .media .status{top:14px;left:14px;right:auto;font-size:9px;padding:4px 6px;gap:4px}.list .pin{top:8px;right:7px}.list .angle{font-size:15px}.list .media{height:97px}.list .tile{transform:none}.list .illTag{left:17px}.list .pick{height:24px}.gridnote{flex-wrap:wrap}.overlay{padding:8px}.panel{max-height:96dvh;border-radius:16px}.inside{padding:17px}.panelHeader{padding:15px 17px}.panelHeader h2{font-size:18px}.detailGrid{display:block}.detailGrid .media{aspect-ratio:1.75}.detailGrid .media .tile{transform:translateY(var(--crop,0))}.detailGrid aside{margin-bottom:20px}.detailGrid h3.huge{font-size:22px}.formGrid{gap:11px}.input,textarea,select{font-size:16px}.panelFoot .btn{flex:1}.mobileText{display:block}.comparetable{margin-right:-17px;padding-right:17px}.ctable th{position:sticky;left:0;background:white;z-index:2;box-shadow:2px 0 1px #09183308;width:93px}.ctable tr:nth-child(odd) th{background:#f7f9fc}.ctable tr:first-child th{background:white}.ctable,.ctable.three{min-width:0;display:grid}.ctable tbody{display:contents}.ctable tr{display:grid;grid-template-columns:94px repeat(2,minmax(160px,1fr));min-width:425px}.ctable.three tr{grid-template-columns:94px repeat(3,minmax(160px,1fr));min-width:585px}.ctable td,.ctable th{padding:9px 6px;min-width:0}.ctable td{font-size:12px}.kbd{display:none}}
+@media(max-width:560px){.hero{padding:21px 17px 18px;background:radial-gradient(circle at 95% 28%,#124289,#0b2151 45%,#081630 80%)}.hero-info{width:100%}.scanner{width:265px;height:265px;left:82%;top:31%}.scanner .disc{background:repeating-radial-gradient(circle,#58b8ff42 0 1px,transparent 1.5px 28px)}.scanner .rim{inset:calc(50% - 93px)}.scanner .orb{width:31px;height:31px;border-radius:10px}.scanner .orb svg{width:19px}.scanner .orb:first-of-type{left:27%;top:52%;width:36px;height:36px}.scanner .orb:nth-of-type(2){left:65%;top:60%}.scanner .orb:nth-of-type(3){left:53%;top:36%}.scanner .orb:nth-of-type(4){left:43%;top:67%}.orb:after{width:7px;height:7px}.hero h1{font-size:30px;margin:7px 0 9px}.context{font-size:11.5px;gap:8px}.context span{gap:5px}.context span svg{width:13px}.hero .stats{margin-top:21px;border-top:1px solid #ffffff21;padding-top:14px;width:100%;justify-content:space-around}.stat{padding:0 12px;align-items:center;flex:1}.stat:first-child{padding-left:10px}.stat span{font-size:11px}.stat b{font-size:23px}.cards{grid-template-columns:1fr;gap:17px}.cards.list{gap:10px}.angle{font-size:20px}.content{padding:16px 17px 0}.media{aspect-ratio:1.36}.media .status{top:12px;left:12px;font-size:11px;padding:6px 10px}.card .pin{width:35px;height:35px;right:11px;top:10px}.card .view,.card .pick{font-size:13px}.cardfoot{padding:11px 0}.offer{font-size:14px}.brandline{font-size:13px}.filters .scroller{gap:6px;width:100%}.filters{gap:10px;margin-bottom:13px}.pill{font-size:12px}.help{margin-left:2px}.tools .btn{padding:0 10px}.hero .cap{font-size:9px}.actions .btn{font-size:12px;padding:0 11px}.actions{gap:6px}.bar .product{display:none}.tab{font-size:12px}.dock{gap:11px;padding:11px 12px;bottom:13px;font-size:12px}.tools .btn .lab{display:none}.formGrid .span{width:100%}.formGrid label{min-width:0}.brand svg{width:30px}.brand .word{font-size:18px}.galleryhead h2{font-size:22px}.galleryhead{margin-bottom:12px}.segment button{width:29px}.tabs .counter{font-size:10px}.list .card .pin{width:29px;height:29px;right:7px}.input{height:42px}}
+@media(max-width:395px){.scanner{left:84%;width:216px;height:216px;top:30%}.scanner .orb:first-of-type{width:31px;height:31px}.hero{padding-left:15px}.hero h1{font-size:27px}.context{gap:6px;font-size:10.5px}.bar .actions .square{display:none}.tabs{width:100%}.tab{gap:4px;font-size:11px}.hero .cap{font-size:8px}.wrap{width:calc(100% - 24px)}.list .card{grid-template-columns:85px minmax(0,1fr)}.list .media .status{padding:4px}.list .media{height:85px}.dock{gap:7px;font-size:11px}.dock .btn{font-size:11px;padding:0 8px}.dock .btn svg{display:none}.card .pick{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media print{.top,.hero,.tools,.filters,.dock,.panelHeader button,.gridnote,.pin,.pick,.btn{display:none!important}.wrap{width:100%}.cards{grid-template-columns:1fr 1fr}.card{break-inside:avoid}.media{aspect-ratio:1.8}.overlay{position:static}.locked{overflow:visible}.locked main{display:none}.panel{box-shadow:none;overflow:visible;max-height:none}*{print-color-adjust:exact}}
+@media(min-width:741px) and (max-width:980px){.hero-info{width:58%}.stat{gap:4px;padding:0 10px}.stat b{font-size:22px}.stat span{font-size:11.5px}}
+@media(max-width:630px){.context .category,.context em:last-of-type{display:none}.scanner{mask-image:linear-gradient(180deg,black 51%,#000 65%,transparent 73%)}.scanner .rim{inset:calc(50% - 75px)}}
+@media(max-width:528px){.filters .scroller{gap:5px;justify-content:space-between}.filters .pill{padding:8px;gap:5px;font-size:11px}.filters .num{font-size:11px}.hero .stats{position:relative}.orb:first-of-type{z-index:1}}
+@media(max-width:436px){.filters .pill{padding:8px 7px;gap:4px;font-size:11px}.filters .pill .dot{display:none}.filters .num{font-size:10px}.stats .stat{padding:0 9px}}
+@media(max-width:369px){.filters .scroller{display:grid;grid-template-columns:1fr 1fr}.filters .pill .dot{display:block}.filters .pill{gap:6px;font-size:11.5px}.context .flag{width:14px;height:10px}.hero h1{font-size:24px}.bar .actions .primary{font-size:11px}.stat span{font-size:10px}.brand .word{font-size:16px}.scanner{left:83%;width:192px;height:192px}.stats .stat{padding:0 4px}.tab{font-size:10.5px}.tabs .counter{min-width:14px;padding:0 3px}.formGrid{grid-template-columns:1fr}}
+@media(min-width:561px) and (max-width:680px){.scanner .orb:nth-of-type(3){left:27%;top:64%}.scanner .orb:nth-of-type(4){left:72%}.stat{padding:0 12px}.scanner{left:77%}}
+.sourcecard .panelFoot{margin-top:auto;padding-top:10px}.sourcecard .panelFoot .btn{flex:auto}
+.angle button{max-width:100%;overflow-wrap:anywhere}.angle button:after{display:none}.card{cursor:pointer}
+.list .poster{width:100%;height:100%}.list .media .poster:after{background:linear-gradient(0deg,#04112b9a,transparent 45%)}.list .illTag{bottom:19px;font-size:10px}.list .media .tile{transform:translateY(calc(var(--crop,0%) * 1.5))}
+@media(max-width:740px){.list .media .tile{transform:none}.list .illTag{bottom:15px}.circles{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.scanner{mask-image:none}.scanner .disc,.scanner .axis,.scanner .sweep,.scanner .rim{mask-image:linear-gradient(180deg,transparent 12%,#000 39%,#000 56%,transparent 67%)}.scanner .sweep{mask-image:radial-gradient(closest-side,#000 7%,#0007 25%,transparent 51%)}.scanner .rim{display:none}.scanner .speck{display:none}.scanner .orb:nth-of-type(4){top:64%}.hero .stats{background:transparent}}
+
+.hero h1,.cap,.angle,.offer,.ref,.ctable td,.defrow strong,.line{overflow-wrap:anywhere}
+.hero h1{font-size:clamp(25px,3.2vw,50px)}
+.offer{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.poster img,.refimg{width:100%;height:100%;object-fit:cover}
+.refimg{max-height:220px;object-fit:contain}
+.art{background:radial-gradient(circle at 86% 12%,hsl(var(--h) 86% 63%),transparent 65%),linear-gradient(140deg,hsl(var(--h) 65% 33%),hsl(var(--h) 75% 13%));display:grid;place-items:center;color:white}
+.art:before{content:"";position:absolute;inset:-60%;background:repeating-radial-gradient(ellipse at 65% 60%,transparent 0 17px,#ffffff2c 18px 19px);transform:rotate(-38deg)}
+.art b{font-size:clamp(25px,4vw,60px);letter-spacing:-.05em;z-index:1}
+.scanner .orb.wait{opacity:.75;background:#102950;color:white;box-shadow:none}
+@media(max-width:560px){.hero h1{font-size:24px;width:60%}.hero-info .cap,.context{width:62%}.scanner{top:25%}.stats .stat{padding:0 6px}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap bar">
+<button class="brand" data-nav="all" aria-label="Scalavle Ad Radar, ir a la biblioteca">
+<svg width="34" height="32" viewBox="0 0 38 34" fill="none" aria-hidden="true"><path d="M0 30 15 4h8L8 30Z" fill="#125cff"/><path d="M12 30 27 4h8L20 30Z" fill="#091b3a"/><path d="m24 30 6.5-11 6.3 11z" fill="#1b6dff"/></svg>
+<span class="word">Scalavle</span><span class="product">Ad Radar</span></button>
+<nav class="tabs" id="nav" aria-label="Principal"></nav>
+<div class="row actions">
+<button class="square" data-act="download" aria-label="Exportar selección o informe" title="Exportar CSV" data-icon="download"></button>
+<button class="btn primary" data-act="new"><span data-icon="plus"></span>Nueva búsqueda</button>
+</div></div>
+</header>
+<main class="wrap">
+<section class="hero" aria-label="Resumen de la investigación">
+<div class="hero-info"><div class="cap">Informe creativo</div><h1>Ad Radar</h1>
+<div class="context"></div>
+<div class="stats" id="stats"></div></div>
+<div class="scanner"><div class="scene" id="scene"></div></div>
+<button class="sourceKey" data-nav="sources">Ver fuentes <span data-icon="up"></span></button>
+</section>
+<div class="galleryhead"><h2 id="heading">Biblioteca creativa</h2><div class="tools" id="tools">
+<label class="searchbar"><span data-icon="search"></span><input type="search" id="q" placeholder="Buscar marca o ángulo…" aria-label="Buscar marca o ángulo" autocomplete="off"><span class="kbd">/</span></label>
+<button data-act="filters" class="btn" id="filtersbtn" aria-label="Filtrar y ordenar"><span data-icon="filter"></span><span class="lab">Filtros</span><span id="nf" class="changed" hidden></span></button>
+<div class="segment" role="group" aria-label="Tipo de vista"><button data-view="grid" title="Vista de galería" aria-label="Vista de galería" data-icon="grid"></button><button data-view="list" title="Vista de lista" aria-label="Vista de lista" data-icon="list"></button></div>
+</div></div>
+<div class="filters" id="fbar"><div class="scroller" id="states" role="group" aria-label="Estado de análisis"></div>
+<button class="help" data-act="help" title="Cómo se hicieron las portadas"><span data-icon="info"></span>Acerca de las portadas</button></div>
+<div id="used" class="sourceinfo" hidden></div>
+<div id="cards" class="cards"></div>
+<div id="note" class="gridnote"></div>
+</main>
+<div class="dock" id="dock" hidden></div>
+<div class="overlay" id="overlay" hidden><div class="panel" id="panel" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="panelTitle"></div></div>
+<div id="toast" class="pop" role="status" aria-live="polite" hidden></div>
 <script>
 const data=__DATOS__;
-const $=id=>document.getElementById(id), {cortes,grupos}=data;
-const txt=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const label={probar:"Para probar",revisar:"Por revisar",descartar:"Descartados",todos:"Todos"};
-const link=(u,s)=>'<a href="'+txt(u)+'" target="_blank" rel="noopener noreferrer">'+txt(s)+' ↗</a>';
-const nivel={video:'Video visto',imagen:'Imagen vista','primer cuadro':'Primer cuadro visto',metadatos:'Solo metadatos'};
-const cobertura={pendiente:'Pendiente de consulta','sin cobertura':'Sin cobertura confirmada'};
-const seen=v=>{const f=[['Formato',v.formato],['Apertura',v.apertura],['Demostración',v.demostracion],['Texto en pantalla',v.texto],['Llamada a la acción',v.cta]].filter(x=>x[1]);return f.length?'<div class="seen"><b>Lo que se ve'+(v.fecha?' · revisado '+txt(date(v.fecha)):'')+'</b>'+f.map(x=>'<div><i>'+x[0]+'.</i> '+txt(x[1])+'</div>').join('')+'</div>':''};
+'use strict';
+const $=id=>document.getElementById(id),el=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icons={
+grid:'<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
+list:'<path d="M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3"/>',
+book:'<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/>',
+radar:'<path d="M21 10a9 9 0 1 1-7-7M17 12a5 5 0 1 1-5-5M12 12l9-9"/><circle cx="12" cy="12" r="1.5"/>',
+layers:'<path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>',
+plus:'<path d="M12 5v14m-7-7h14"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',right:'<path d="M4 12h16m-6-6 6 6-6 6"/>',
+up:'<path d="M5 19 19 5M6 5h13v13"/>',external:'<path d="M14 3h7v7M21 3l-9 9m7 1v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/>',
+download:'<path d="M12 3v12M7 10l5 5 5-5M4 15v4c0 1 1 2 2 2h12c1 0 2-1 2-2v-4"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>',
+tag:'<path d="M12 3H4a1 1 0 0 0-1 1v8l9 9 9-9z"/><circle cx="7.5" cy="7.5" r="1"/>',
+filter:'<path d="M3 7h6m4 0h8M3 17h10m4 0h4"/><circle cx="11" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/>',search:'<circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 16v-4m0-4h.1"/>',check:'<path d="m5 12 5 5L20 7"/>',
+shimmer:'<path d="M10 4Q10.7 12 18 13Q10.7 14 10 22Q9.3 14 2 13Q9.3 12 10 4ZM18 1v7M14.5 4.5h7"/>',
+copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/>',
+compare:'<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+chef:'<path d="M6 15a4.8 4.8 0 0 1 1-9.5 5.2 5.2 0 0 1 10 0 4.8 4.8 0 0 1 1 9.5v6H6ZM6 18h12M12 15v-4m-4 0 1 4m7-4-1 4" stroke-width="1.1"/>'};
+function ic(n,size=17,fill=false){return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n]||''}</svg>`}
+const logomark={
+Meta:'<path fill="none" stroke="#0778ff" stroke-width="3.6" stroke-linecap="round" d="M15.6 14C13.8 10.6 10.9 6 8 6S2 11.7 2 17.1C2 20.6 3.7 22 5.6 22c4 0 6.9-7.6 10.1-12 2.3-3.1 3.6-4 5.6-4 3.9 0 6.7 6.7 6.7 11.2 0 3.2-1.5 4.8-3.8 4.8-3.1 0-5.7-3.7-8.6-8Z"/>',
+TikTok:'<path fill="#fe2c55" d="M14 3h5c.2 3 2.8 6 6.5 6v5c-2.8-.2-5-1.2-6.5-2.6V20c0 9.7-15.8 10.4-15.8 0a8 8 0 0 1 9-8v5.1A3 3 0 1 0 14 20Z" transform="translate(1.3 .8)"/><path fill="#20f4e9" d="M14 3h5c.2 3 2.8 6 6.5 6v5c-2.8-.2-5-1.2-6.5-2.6V20c0 9.7-15.8 10.4-15.8 0a8 8 0 0 1 9-8v5.1A3 3 0 1 0 14 20Z" transform="translate(-1.3 -.8)"/><path fill="currentColor" d="M14 3h5c.2 3 2.8 6 6.5 6v5c-2.8-.2-5-1.2-6.5-2.6V20c0 9.7-15.8 10.4-15.8 0a8 8 0 0 1 9-8v5.1A3 3 0 1 0 14 20Z"/>',
+Pinterest:'<circle cx="15" cy="15" r="13" fill="white"/><path fill="#e91031" d="M15 1A14 14 0 0 0 9.9 28c-.1-1.6 0-3 .3-4.4l1.9-8.4c-.3-.7-.5-1.6-.5-2.4 0-2.4 1.2-4.1 2.9-4.1 1.3 0 2 1 2 2.2 0 1.4-.9 3.4-1.4 5.3-.4 1.5.8 2.7 2.2 2.7 2.7 0 4.7-2.9 4.7-6.9 0-3.6-2.6-6.1-6.4-6.1-4.2 0-6.8 3.2-6.8 6.5 0 1.3.5 2.6 1.1 3.3.1.2.1.3.1.5l-.4 1.6c-.1.4-.3.5-.6.3-1.9-.9-3-3.5-3-5.8C6 7.6 9.6 4 15.8 4c5.2 0 9.1 3.8 9.1 8.3 0 5-3.2 9-7.4 9-1.5 0-2.9-.8-3.4-1.8l-1 4a19 19 0 0 1-2 4.7A14 14 0 1 0 15 1"/>',
+YouTube:'<rect x=".7" y="5" width="28.6" height="20" rx="6" fill="#ff172e"/><path fill="white" d="M12 10.5 20 15l-8 4.5z"/>'};
+function logo(p,size=18){return `<svg width="${size}" height="${size}" viewBox="0 0 30 30" aria-hidden="true">${logomark[p]}</svg>`}
+document.querySelectorAll('[data-icon]').forEach(b=>b.innerHTML=ic(b.dataset.icon,b.closest('.context,.help,.hero')?15:18))
+const {grupos:G,cortes:C}=data;
+const first=G.map(g=>g.ads[0]);
+const names=first.map(a=>a.brand);
+const titles=G.map(g=>g.angulo||'Ficha pendiente');
+const desc=first.map(a=>a.resumen||a.title||a.body||'Título no disponible');
+const labelPrice=a=>a.precio==null?'': [a.moneda,a.precio,a.tipo_precio].filter(x=>x!=null&&x!=='').join(' ');
+const format=a=>a.visual?.formato||a.visual?.nivel||'metadatos';
+const consulted=C.filter(c=>c.coverage==='consultado');
+const countries=[...new Set(C.map(c=>c.country))];
+const country=c=>{try{return new Intl.DisplayNames(['es'],{type:'region'}).of(c)}catch{return c}};
+const title=data.categoria||consulted[0]?.query||C[0].query;
+const stamp=new Date(C[0].date+'T12:00:00Z').toLocaleDateString('es-PE',{day:'numeric',month:'short',year:'numeric'});
+document.title=[data.cliente,title,'Scalavle Ad Radar'].filter(Boolean).join(' · ');
+el('.hero-info .cap').textContent=data.cliente||'Informe creativo';
+el('.hero h1').textContent=title;
+const region=countries.length===1?country(countries[0]):countries.length+' mercados';
+el('.context').innerHTML=`<span>${countries.join()==='PE'?'<i class="flag"></i>':''}${esc(region)}</span><em></em><span>${ic('cal',15)} ${stamp}</span><em></em><span class="category">${ic('tag',15)} ${consulted.length} consultas</span>`;
+const channelCuts=p=>C.filter(c=>c.platform===p);
+const reached=p=>consulted.some(c=>c.platform===p);
+const coverage=p=>reached(p)?'Consultada':channelCuts(p).some(c=>c.coverage==='pendiente')?'Pendiente':channelCuts(p).length?'Sin cobertura':'Sin consultar';
+const sample=data.ilustraciones||{};
+const ids=G.map(g=>JSON.stringify([g.platform,g.country,g.ads.map(a=>a.id).sort()]));
+const adFields=(a)=>Object.entries({Formato:a.visual?.formato,Apertura:a.visual?.apertura,Demostración:a.visual?.demostracion,Texto:a.visual?.texto,CTA:a.visual?.cta,Revisión:a.visual?.fecha,Objetivo:a.objective,Señal:a.signal,Precio:labelPrice(a)}).filter(([,x])=>x);
+
+
+
+const levels={todos:'Todas',probar:'Para probar',revisar:'Por revisar',descartar:'Descartadas'},sing={probar:'Para probar',revisar:'Por revisar',descartar:'Descartada'};
+const networks=['Meta','TikTok','Pinterest','YouTube'];
+const nets={
+Meta:['Biblioteca de anuncios','Busca anuncios activos por país, producto o anunciante. Los botones abren cada consulta original.','https://www.facebook.com/ads/library/'],
+TikTok:['Top Ads','Para buscar referencias en video, elige mercado, industria, objetivo y periodo en el panel.','https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en'],
+Pinterest:['Ads Repository','Confirma la cobertura del mercado. Separa las referencias europeas de las del país elegido.','https://ads.pinterest.com/ads-repository/'],
+YouTube:['Transparencia de Google','Busca por anunciante o dominio y comprueba si la ficha indica que el anuncio apareció en YouTube.','https://adstransparency.google.com/']};
+const portal=(p,c,t)=>p==='Meta'?nets.Meta[2]+'?active_status=active&ad_type=all&country='+encodeURIComponent(c)+'&media_type=all&search_type=keyword_unordered&q='+encodeURIComponent(t):nets[p][2];
+const link=(u,txt,cls='link-blue')=>`<a href="${esc(u)}" class="${cls}" target="_blank" rel="noopener noreferrer">${esc(txt)} ${ic('external',14)}</a>`;
 const date=s=>s?s.split('-').reverse().join('/'):'Sin fecha';
-const urls={TikTok:'https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en',Pinterest:'https://ads.pinterest.com/ads-repository/',YouTube:'https://adstransparency.google.com/'};
-const portal=(p,c,t)=>p==='Meta'?'https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country='+encodeURIComponent(c)+'&media_type=all&search_type=keyword_unordered&q='+encodeURIComponent(t):urls[p];
-$('fecha').textContent='INVESTIGACIÓN   /   '+date(cortes[0].date);
-$('intro').textContent=grupos.reduce((n,g)=>n+g.ads.length,0)+' anuncios revisados · '+grupos.length+' fichas de análisis. Las señales públicas ayudan a elegir ideas. Para confirmar ventas se necesitan resultados propios.';
-$('cuts').innerHTML=cortes.map(c=>'<div class="cut"><div class="line"><b>'+txt(c.query)+'</b>'+link(portal(c.platform,c.country,c.query),c.platform+' · '+c.country)+'</div><small>'+(c.estimated!=null?txt(c.estimated)+' resultados estimados · ':'')+(c.coverage==='consultado'?c.n+' revisados'+(c.status==='ACTIVE'?' · filtro de activos':''):cobertura[c.coverage]+(c.coverage_note?' · '+txt(c.coverage_note):''))+'</small></div>').join('');
-let current='todos';
-for(const k of ['todos','probar','revisar','descartar']){
- const b=document.createElement('button'); b.dataset.value=k;b.textContent=label[k]+' '+grupos.filter(g=>k==='todos'||g.estado===k).length;b.onclick=()=>{current=k;render()};$('tabs').insertBefore(b,$('q'));
-}
+const count=gg=>gg.reduce((n,g)=>n+g.ads.length,0);
+const accent=v=>String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const key='radar:v2:'+JSON.stringify([data.cliente,data.categoria,countries,C[0].date,C.map(c=>c.query),ids]);
+let pref={saved:[],states:{},notes:{},view:'grid'};
+try{const src=JSON.parse(localStorage.getItem(key));if(src&&Array.isArray(src.saved)&&src.states&&src.notes){pref.saved=src.saved.filter(i=>Number.isInteger(i)&&G[i]);pref.notes=src.notes;pref.states=src.states;pref.view=src.view==='list'?'list':'grid'}}catch{}
+let ephemeral=false,selected=[],tab='all',filter='todos',timer,prevFocus=null,mode='',shown=[],draft={platform:C[0].platform,country:countries[0],other:countries[0],query:C[0].query,brand:'',channel:'Web',price:''};
+const choices=()=>({query:'',brand:'',kind:'',channel:'',fmt:'',angle:'',currency:'',min:'',max:'',sort:'priority'});let f=choices();
+const state=i=>Object.hasOwn(sing,pref.states[i])?pref.states[i]:G[i].estado;
+const persist=()=>{try{localStorage.setItem(key,JSON.stringify(pref))}catch{ephemeral=true}};
+const toast=t=>{clearTimeout(timer);$('toast').textContent=t;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,3100)};
+const options=(arr,val)=>arr.map(([a,b])=>`<option value="${esc(a)}" ${String(a)===String(val)?'selected':''}>${esc(b)}</option>`).join('');
+const status=i=>`<span class="status ${state(i)}"><i class="dot"></i>${sing[state(i)]}</span>`;
+const saveIcon=i=>`<button class="pin ${pref.saved.includes(i)?'on':''}" data-save="${i}" aria-label="${pref.saved.includes(i)?'Quitar de guardados':'Guardar'} · ${esc(names[i])}" aria-pressed="${pref.saved.includes(i)}" title="${pref.saved.includes(i)?'Quitar de guardados':'Guardar ficha'}">${ic('book',17,pref.saved.includes(i))}</button>`;
+const poster=i=>{
+ const a=first[i],pos=sample[a.id];
+ if(a.portada)return `<div class="poster"><img alt="Portada aportada" src="${esc(a.portada)}"></div>`;
+ if(pos!=null)return `<div class="poster"><div class="tile" style="--left:${[.43,50,99.57][pos%3]}%;--top:${[.45,50,99.55][Math.floor(pos/3)]}%;--crop:${[0,0,-10,0,-10,-11,-9,-4,-9][pos]}%"></div></div>`;
+ return `<div class="poster art" style="--h:${[215,172,24,250,339,193][i%6]}"><b>${esc(names[i].slice(0,2).toUpperCase())}</b></div>`;
+};
+const artlabel=i=>first[i].portada?'Imagen aportada':sample[first[i].id]!=null?'Portada IA':'Sin captura';
+
+
+const media=(i,kind='grid')=>`<div class="media">${poster(i)}${kind==='grid'?status(i)+saveIcon(i):''}<span class="illTag">${ic('shimmer',13)} ${artlabel(i)}</span>${G[i].ads.length>1?`<span class="stack">${ic('layers',13)}${G[i].ads.length} anuncios</span>`:''}</div>`;
+function setupRadar(){
+ const places=[[28,41],[68,39],[15,59],[79,56]];
+ $('scene').innerHTML='<div class="disc"></div><div class="rim"></div><div class="axis"></div><div class="sweep"></div><i class="core"></i>'+[[5,44],[20,34],[34,65],[40,47],[58,60],[82,33],[93,45],[65,66],[54,32],[42,30],[25,55],[99,60]].map(([x,y])=>`<i class="speck" style="--x:${x}%;--y:${y}%"></i>`).join('')+networks.map((p,i)=>`<button style="--x:${places[i][0]}%;--y:${places[i][1]}%" class="orb ${reached(p)?'':'wait'}" data-net="${p}" title="${p} · ${coverage(p)}" aria-label="Ver fuente de ${p}">${logo(p,[40,31,30,31][i])}</button>`).join('');}
+const all=G.map((g,i)=>i);
 function render(){
- document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===current));
- const s=$('q').value.trim().toLocaleLowerCase('es');
- const gs=grupos.filter(g=>(current==='todos'||g.estado===current)&&[g.angulo,g.ads[0].brand,g.ads[0].title,g.motivo,g.platform,nivel[g.visual.nivel],g.visual.formato,g.visual.apertura,g.visual.texto,...g.cuts.map(i=>cortes[i].query)].join(' ').toLocaleLowerCase('es').includes(s));
- $('cards').innerHTML=gs.map(g=>{
- const a=g.ads[0];
- return '<article><div class="meta"><span class="tag '+g.estado+'">'+(g.estado==='descartar'?'Descartado':label[g.estado])+'</span><span class="tag'+(g.visual.nivel==='metadatos'?'':' visto')+'">'+nivel[g.visual.nivel]+'</span><span>'+txt(g.platform+' · '+g.country+' / '+g.cuts.map(i=>cortes[i].query).join(' · '))+'</span></div><h2>'+txt(g.angulo)+'</h2><div class="brand">'+txt(a.brand)+'</div><p>'+txt(g.motivo)+'</p>'+seen(g.visual)+(g.prueba?'<div class="brief"><b>Siguiente paso</b>'+txt(g.prueba)+'</div>':'')+'<div class="end">'+link(a.url,'Ver anuncio')+'<small>'+g.ads.length+' ID'+(g.ads.length>1?'s':'')+' · Creación '+date(a.created)+'</small></div><details><summary>Consultar títulos, fechas y enlaces</summary>'+g.ads.map(t=>'<div class="row"><b>'+txt(t.title||'Título no disponible')+'</b><br>'+(t.body?txt(t.body)+'<br>':'')+(t.signal?'Señal publicada: '+txt(t.signal)+(t.objective?' · objetivo '+txt(t.objective):'')+'<br>':'')+'Creación '+date(t.created)+' · Inicio '+date(t.start)+'<br>'+link(t.url,t.id)+'</div>').join('')+'</details></article>'}).join('')||'<p>Sin coincidencias para este filtro.</p>';
+ $('nav').innerHTML=[['all','Biblioteca','grid'],['saved','Guardados','book'],['sources','Fuentes','layers']].map(([k,name,ico])=>`<button class="tab ${tab===k?'active':''}" data-nav="${k}" ${tab===k?'aria-current="page"':''}>${ic(ico,16)}${name}${k==='saved'&&pref.saved.length?`<span class="counter">${pref.saved.length}</span>`:''}</button>`).join('');
+ $('stats').innerHTML=[[count(G),'Anuncios'],[new Set(names.map(accent)).size,'Marcas'],[G.length,'Fichas'],[all.filter(i=>state(i)==='probar').length,'Para probar']].map(([a,b])=>`<div class="stat"><b>${a}</b><span>${b}</span></div>`).join('');
+ $('heading').textContent=({all:'Biblioteca creativa',saved:'Fichas guardadas',sources:'Fuentes de anuncios'})[tab];
+ $('tools').hidden=$('fbar').hidden=tab==='sources';
+ $('used').hidden=true;
+ $('dock').hidden=!selected.length||tab==='sources';
+ if(selected.length)$('dock').innerHTML=`<b>${selected.length} de 3 elegidas</b><button data-act="clear" class="reset">Limpiar</button><button data-act="compare" class="btn primary" ${selected.length===1?'disabled':''}>${ic('compare',15)} Comparar</button>`;
+ if(tab==='sources'){
+  $('used').hidden=false;$('used').textContent='Se muestran los canales de esta investigación y su cobertura. Cada enlace abre la fuente original.';
+  $('cards').className='cards sourcecards';$('cards').innerHTML=networks.map(p=>sourceBlock(p)).join('');
+  $('note').innerHTML='<span>Los resultados estimados de distintas búsquedas pueden incluir anuncios repetidos.</span>';shown=all;return;
+ }
+ const n=Object.entries(f).filter(([k,v])=>v!==choices()[k]).length;
+ $('nf').textContent=n;$('nf').hidden=!n;$('filtersbtn').classList.toggle('chosen',!!n);
+ document.querySelectorAll('[data-view]').forEach(e=>{e.setAttribute('aria-pressed',String(pref.view===e.dataset.view));e.classList.toggle('chosen',pref.view===e.dataset.view)});
+ const search=accent($('q').value).trim();
+ const base=all.filter(i=>(!f.channel||G[i].platform===f.channel)&&(!f.angle||titles[i]===f.angle)&&G[i].ads.some(a=>(!f.kind||a.tipo_precio===f.kind)&&(!f.fmt||format(a)===f.fmt)&&(!f.currency||a.moneda===f.currency)&&((f.min===''&&f.max==='')||(a.precio!=null&&(f.min===''||a.precio>=+f.min)&&(f.max===''||a.precio<=+f.max))))&&(tab==='all'||pref.saved.includes(i))&&(!f.brand||names[i]===f.brand)&&(f.query===''||G[i].cuts.includes(+f.query))&&accent([names[i],G[i].platform,titles[i],desc[i],G[i].motivo,G[i].angulo,...G[i].ads.flatMap(a=>[a.brand,a.title,a.id]),...G[i].cuts.map(j=>C[j].query)].join(' ')).includes(search));
+ $('states').innerHTML=Object.entries(levels).map(([k,n])=>`<button data-status="${k}" aria-pressed="${k===filter}" class="pill ${k} ${k===filter?'sel':''}">${k==='todos'?'':'<i class="dot"></i>'}${n}<span class="num">${base.filter(i=>k==='todos'||state(i)===k).length}</span></button>`).join('');
+ shown=base.filter(i=>filter==='todos'||state(i)===filter);
+ const priority=['probar','revisar','descartar'];
+ shown.sort((a,b)=>f.sort==='recent'?G[b].ads[0].start.localeCompare(G[a].ads[0].start):f.sort==='brand'?names[a].localeCompare(names[b],'es'):f.sort==='volume'?G[b].ads.length-G[a].ads.length:priority.indexOf(state(a))-priority.indexOf(state(b)));
+ $('cards').className='cards '+pref.view;
+ $('cards').innerHTML=shown.map(i=>card(i)).join('')||empty();
+ if(n){$('used').hidden=false;$('used').innerHTML=`${[f.query===''?'':esc(C[+f.query].query),esc(f.brand),esc(f.channel),esc(f.angle),esc(f.fmt),esc(f.kind),esc(f.currency),f.min===''?'':'Desde '+esc(f.min),f.max===''?'':'Hasta '+esc(f.max),{recent:'Más recientes',brand:'Marca A–Z',volume:'Más anuncios'}[f.sort]].filter(Boolean).join(' · ')} <button class="link-blue" data-act="filtersOff">Quitar filtros ×</button>`}
+ $('note').innerHTML=`<span>${shown.length} de ${G.length} fichas · ${count(shown.map(i=>G[i]))} anuncios en esta vista</span><button data-act="download">${ic('download',15)} Exportar vista CSV</button>`;
 }
-$('q').oninput=render;render();
-$('term').value=cortes[0].query;$('country').value=cortes[0].country;$('source').value=cortes[0].platform;
-function pedido(){
- const p=$('source').value,t=$('term').value.trim(),c=$('country').value.toUpperCase();
- const ok=/^[A-Z]{2}$/.test(c)&&!!t;$('copy').disabled=!ok;$('portal').hidden=!ok;
- $('portal').href=ok?portal(p,c,t):'#';$('notice').textContent='';
- const source={Meta:'Usa la búsqueda de la Biblioteca de Meta con el filtro de activos. Incluye el total estimado.',TikTok:'Busca en TikTok Top Ads por mercado y objetivo. Distingue rangos de CTR y CVR de tasas absolutas.',Pinterest:'Usa el repositorio de anuncios de Pinterest y verifica la cobertura. No mezcles pines orgánicos o anuncios europeos con evidencia local.',YouTube:'Busca por marca o dominio en Google Ads Transparency Center y verifica que sea pauta de YouTube. Para descubrir piezas usa YouTube’s Best in Ads.'}[p];
- $('prompt').value=ok?'Investiga hasta 6 anuncios de '+p+' relacionados con «'+t+'» en '+c+'. '+source+' Abre cada ficha y anota si viste el video, la imagen, el primer cuadro o solo los metadatos. Incluye marca, fecha, URL directa, ángulo y formato comprobado. Agrupa títulos repetidos por marca, conserva los IDs y aparta resultados irrelevantes. Si falta acceso, indícalo. Separa hechos e hipótesis, no atribuyas ventas a la competencia. Propón dos pruebas originales de una sola variable para una tienda de moda. No publiques nada.':'Indica el producto y un código de país de dos letras.';
+function card(i){
+ const a=G[i].ads[0],picked=selected.includes(i);
+ return `<article data-index="${i}" class="card ${picked?'picked':''}">${media(i)}<div class="content"><div class="brandline">${logo(G[i].platform,18)}<span class="brandname">${esc(names[i])}</span><a href="${esc(a.url)}" aria-label="Ver anuncio de ${esc(names[i])} en ${G[i].platform}" title="Ver anuncio original" target="_blank" rel="noopener noreferrer">${ic('up',17)}</a></div><h3 class="angle"><button data-detail="${i}" aria-label="Ver análisis de ${esc(names[i])} · ${esc(titles[i])}">${esc(titles[i])}</button></h3><p class="offer">${esc(desc[i])}</p><div class="cardfoot"><span class="view">Ver análisis ${ic('right',15)}</span><button class="pick" data-pick="${i}" aria-label="Comparar ${esc(names[i])}" aria-pressed="${picked}"><span class="check">${picked?ic('check',12):''}</span>Comparar</button></div></div></article>`;
 }
-for(const id of ['term','country','source'])$(id).oninput=pedido;pedido();
-$('copy').onclick=async()=>{const field=$('prompt');try{await navigator.clipboard.writeText(field.value);$('notice').textContent='Pedido copiado.'}catch{field.focus();field.select();$('notice').textContent='Texto seleccionado. Usa ⌘C o Ctrl+C para copiar.'}};
+function empty(){const s=tab==='saved'&&!pref.saved.length;return `<div class="empty">${ic(s?'book':'search',30)}<h3>${s?'Todavía no tienes fichas guardadas':'Sin resultados'}</h3><p>${s?'Guarda una idea con el marcador de la esquina de cada portada.':'Prueba con otra marca o limpia la búsqueda.'}</p><button class="btn" ${s?'data-nav="all"':'data-act="reset"'}>${s?'Ir a la biblioteca':'Restablecer filtros'}</button></div>`}
+
+
+function openPanel(title,html,kind='',cls=''){
+ if($('overlay').hidden)prevFocus=document.activeElement;
+ mode=kind;$('overlay').hidden=false;document.body.classList.add('locked');const p=$('panel');
+ p.className='panel '+cls;
+ p.innerHTML=`<div class="panelHeader between"><h2 id="panelTitle">${esc(title)}</h2><button class="square closeIcon" data-act="close" title="Cerrar (Esc)" aria-label="Cerrar">${ic('close')}</button></div><div class="inside">${html}</div>`;
+ p.scrollTop=0;p.focus({preventScroll:true});
+}
+function closePanel(){
+ $('overlay').hidden=true;document.body.classList.remove('locked');mode='';
+ if(prevFocus&&prevFocus.isConnected)prevFocus.focus({preventScroll:true});else if(prevFocus?.dataset?.detail)el('[data-detail="'+prevFocus.dataset.detail+'"]')?.focus({preventScroll:true});
+}
+function sourceBlock(p){
+ const [name,det,u]=nets[p],ok=reached(p);
+ return `<div class="sourcecard"><div class="between"><div class="sourceMark">${logo(p,29)}</div><span class="status ${ok?'probar':'revisar'}"><i class="dot"></i>${coverage(p)}</span></div><h3>${p}</h3><b class="small">${name}</b><p>${det}</p>${channelCuts(p).map(c=>`<div class="line">${link(portal(p,c.country,c.query),c.query)}<p>${esc(c.country)} · ${c.coverage==='consultado'?c.n+' revisados':esc(c.coverage)} ${c.estimated==null?'':' · '+esc(c.estimated)+' estimados'}</p><p>${esc([c.status,c.filters,c.coverage_note].filter(Boolean).join(' · '))}</p></div>`).join('')}<div class="panelFoot">${link(u,'Abrir fuente','btn')}<button data-start="${p}" class="btn primary">Buscar ${ic('right',15)}</button></div></div>`
+}
+function filterPanel(){openPanel('Filtrar y ordenar',`<form id="filform">
+<div class="formGrid"><label class="span">Búsqueda de origen<select class="input" name="query">${options([['','Todas las búsquedas'],...C.map((c,i)=>[i,c.platform+' · '+c.country+' · '+c.query])],f.query)}</select></label>
+<label class="span">Marca<select class="input" name="brand">${options([['','Todas las marcas'],...[...new Set(names)].sort().map(k=>[k,k])],f.brand)}</select></label>
+${[['channel','Plataforma',G.map(g=>g.platform)],['fmt','Formato o evidencia',G.flatMap(g=>g.ads.map(format))],['angle','Ángulo',titles],['kind','Tipo de precio',G.flatMap(g=>g.ads.map(a=>a.tipo_precio).filter(Boolean))],['currency','Moneda',G.flatMap(g=>g.ads.map(a=>a.moneda).filter(Boolean))]].map(([k,l,vals])=>`<label>${l}<select class="input" name="${k}">${options([['','Todos'],...[...new Set(vals)].sort().map(v=>[v,v])],f[k])}</select></label>`).join('')}
+<label>Precio mínimo<input class="input" type="number" name="min" min="0" step="any" value="${esc(f.min)}"></label>
+<label>Precio máximo<input class="input" type="number" name="max" min="0" step="any" value="${esc(f.max)}"></label>
+<p class="span hint">El rango usa precios numéricos documentados. Excluye las fichas sin precio y comprueba si corresponden a una unidad o un pack.</p>
+<label class="span">Ordenar por<select class="input" name="sort">${options([['priority','Prioridad de prueba'],['recent','Inicio más reciente'],['brand','Marca de A a Z'],['volume','Cantidad de anuncios por ficha']],f.sort)}</select></label></div>
+<div class="side-buttons"><button type="button" class="btn" data-act="filtersOff">Restablecer</button><button class="btn primary" type="submit">Aplicar filtros</button></div></form>`,'filters');
+ $('filform').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));if(v.min&&v.max&&+v.min>+v.max)return toast('Revisa el rango de precios.');if((v.min||v.max)&&!v.currency&&new Set(G.flatMap(g=>g.ads.filter(a=>a.precio!=null).map(a=>a.moneda))).size>1)return toast('Selecciona una moneda.');f=v;closePanel();render()};
+}
+const plans=first.map(a=>a.control&&a.variante?[a.control,a.variante,a.indicador||'Por definir']:null);
+
+
+
+
+
+const detailTitle=i=>G[i].ads[0].brand;
+const metadata=(k,v)=>`<div class="defrow"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`;
+function detail(i){
+ let g=G[i],a=g.ads[0],saved=pref.saved.includes(i),plan=plans[i];
+ let refs=g.ads.map((r,k)=>`<div class="ref">${link(r.url,'Anuncio '+r.id)}<p>${esc(r.title||'Título no disponible')}</p>${r.body?`<p>${esc(r.body)}</p>`:''}<div class="hint">${esc(r.visual?.nivel||'metadatos')} · ${esc(g.platform)} · ${esc(g.country)}</div>${adFields(r).length?'<div class="hint"><b>Lo que se ve y datos registrados</b></div>'+adFields(r).map(([k,v])=>metadata(k,v)).join(''):''}${r.portada?link(r.url,'Abrir fuente de esta captura')+'<img class="refimg" src="'+esc(r.portada)+'" alt="Captura de este anuncio">':''}<div class="hint">Creación ${date(r.created)} · Inicio ${date(r.start)}</div></div>`).join('');
+ openPanel('Análisis de la referencia',`<div class="detailGrid"><aside>
+ ${media(i,'detail')}
+ <div class="caption">${artlabel(i)} · Consulta el anuncio original para verificar la pieza.</div>
+ <div class="panelFoot">${link(a.url,'Ver en '+g.platform,'btn primary fill')}<button class="btn fill" data-save="${i}">${ic('book',16,saved)}${saved?'Quitar de guardados':'Guardar referencia'}</button></div>
+ <div style="margin-top:13px">${metadata('Mercado',country(g.country))+metadata('Búsqueda',C[g.cuts[0]].query)+metadata('Evidencia',a.visual?.nivel||'metadatos')+metadata('Anuncios',g.ads.length)}</div>
+ </aside><section>
+ <div class="between" style="margin-bottom:11px"><span class="brandline" style="margin:0">${logo(G[i].platform)}${esc(names[i])}</span>${status(i)}</div>
+ <h3 class="huge">${esc(titles[i])}</h3>
+ <p>${esc(g.motivo)}</p>
+ ${g.prueba?`<div class="test"><div class="cap">${ic('target',16)} Siguiente paso</div>${esc(g.prueba)}</div>`:''}
+ ${plan?`<section style="margin-top:18px"><h3>Propuesta para una prueba A/B</h3><p><b>A · Control.</b> ${esc(plan[0])}</p><p><b>B · Variante.</b> ${esc(plan[1])}</p><p class="hint"><b>Indicador</b> · ${esc(plan[2])}. Confirma la oferta de tu marca antes de probarla.</p></section>`:''}
+ <div class="refs"><h4 style="margin:15px 0 0">${esc(detailTitle(i))}</h4>${refs}</div>
+ </section></div>
+ <form id="edit"><div class="formGrid"><label>Tu decisión<select class="input" id="decision">${options(Object.entries(sing),state(i))}</select></label>
+ <label>Nota de trabajo<input type="text" class="input" id="staffNote" maxlength="320" value="${esc(pref.notes[i]||'')}" placeholder="Ej. Comprobar las condiciones"></label></div>
+ <div class="panelFoot"><button type="submit" class="btn primary">Guardar cambios</button><button type="button" class="btn" data-brief="${i}">${ic('copy',15)} Copiar análisis</button></div>
+ <p class="hint" style="margin-top:10px">Los cambios se guardan en este navegador si permite almacenamiento local. Puedes exportarlos a CSV.</p></form>`,'detail','wide2');
+ $('edit').onsubmit=e=>{e.preventDefault();pref.notes[i]=$('staffNote').value.trim();pref.states[i]=$('decision').value;persist();closePanel();render();toast(ephemeral?'Cambios guardados solo durante esta sesión.':'Ficha actualizada en este navegador.')};
+}
+function compare(){
+ if(selected.length<2)return;
+ const n=selected.length;
+ const r=(lab,fn)=>'<tr><th scope="row">'+lab+'</th>'+selected.map(i=>`<td>${fn(i,G[i])}</td>`).join('')+'</tr>';
+ openPanel('Comparar referencias',`<p class="hint">Revisa las fuentes de cada pieza. Las ofertas por sí solas no indican rentabilidad.</p><p class="hint mobileText">Desliza la tabla para ver todas las columnas.</p><div class="comparetable"><table class="ctable ${n===3?'three':''}"><tbody>${
+ r('Marca',i=>media(i,'compare')+'<div class="brandline strong">'+logo(G[i].platform)+esc(names[i])+'</div>')+
+ r('Decisión',i=>status(i))+r('Ángulo',i=>esc(titles[i]))+r('Oferta o título',i=>esc(desc[i]))+r('Precio registrado',i=>esc(labelPrice(first[i])||'Por verificar'))+r('Formato',i=>esc(format(first[i])))+r('Fuente',(i,g)=>esc(C[g.cuts[0]].query)+' · '+g.ads.length+' ID'+(g.ads.length>1?'s':''))+
+ r('Inicio',(i,g)=>date(g.ads[0].start))+r('Qué revisar',(i,g)=>esc(g.motivo))+r('Siguiente paso',(i,g)=>esc(g.prueba||'Revisar el original antes de usarlo.'))+
+ r('Tus notas',i=>esc(pref.notes[i]||'Sin notas'))+r('Anuncio',(i,g)=>g.ads.map((a,k)=>link(a.url,'Ver en '+g.platform+(g.ads.length>1?' '+(k+1):''))).join('<br>'))}</tbody></table></div><div class="side-buttons"><button class="btn" data-act="close">Volver</button><button data-act="exportCompare" class="btn primary">${ic('download',15)} Exportar comparación</button></div>`,'compare',n===3?'wide':'wide2')
+}
+const markets=[['PE','Perú'],['CL','Chile'],['CO','Colombia'],['MX','México'],['AR','Argentina'],['EC','Ecuador'],['BO','Bolivia'],['BR','Brasil'],['US','Estados Unidos'],['ES','España'],['OTHER','Otro país']];
+function searchPanel(p){
+ if(!markets.some(([k])=>k===draft.country)){draft.other=draft.country;draft.country='OTHER'}
+ if(p)draft.platform=p;
+ openPanel('Nueva búsqueda',`<p>Prepara un pedido para tu agente o abre la biblioteca de anuncios. El informe actual conserva su muestra.</p>
+ <div class="circles">${networks.map(k=>`<button class="btn ${draft.platform===k?'chosen':''}" data-source="${k}">${logo(k,17)}${k}</button>`).join('')}</div>
+ <form id="newForm"><div class="formGrid">
+ <label class="span">Producto o palabra clave<input class="input" name="query" maxlength="100" value="${esc(draft.query)}" placeholder="Ej. Polos oversize"></label>
+ <label>País<select class="input" name="country">${options(markets,draft.country)}</select></label>
+ <label>Canal de venta<select class="input" name="channel">${options(['Web','WhatsApp','Tienda física','Todos'].map(v=>[v,v]),draft.channel)}</select></label>
+ <label class="span" id="otherRow" hidden>Código de país de dos letras<input class="input" name="other" maxlength="2" value="${esc(draft.other||'')}" placeholder="Ej. FR"></label>
+ <label>Marca de referencia<input class="input" name="brand" maxlength="90" placeholder="Opcional" value="${esc(draft.brand)}"></label>
+ <label>Precio por unidad<input class="input" name="price" maxlength="65" placeholder="Ej. S/120 a S/180" value="${esc(draft.price)}"></label>
+ <label class="span">Pedido para el agente<textarea id="request" readonly class="input"></textarea></label>
+ </div></form>
+ <div class="panelFoot"><button class="btn primary" id="copyReq" data-act="copy">${ic('copy',16)} Copiar pedido</button><a class="btn" target="_blank" rel="noopener noreferrer" id="openPortal">Abrir fuente ${ic('external',15)}</a></div>
+ <p class="hint" id="disclose" style="margin-top:12px"></p>`,'new');
+ $('newForm').oninput=updateRequest;$('newForm').onsubmit=e=>e.preventDefault();updateRequest();
+}
+function updateRequest(){
+ Object.assign(draft,Object.fromEntries(new FormData($('newForm'))));
+ const {platform:p,query:q,channel:ch,brand:b,price}=draft;
+ const cc=draft.country==='OTHER'?draft.other.trim().toUpperCase():draft.country;
+ $('otherRow').hidden=draft.country!=='OTHER';const ok=/^[A-Z]{2}$/.test(cc)&&q.trim();
+ const ins={Meta:'Consulta la Biblioteca de Meta con anuncios activos. Indica los totales estimados por consulta.',TikTok:'Usa Top Ads y confirma los filtros de mercado y objetivo. Distingue posiciones relativas y porcentajes.',Pinterest:'Usa el repositorio de Pinterest. Si no cubre el país, separa las referencias de la UE en un anexo internacional.',YouTube:'Busca por dominio o anunciante en Google Ads Transparency Center. Confirma que sean anuncios de YouTube.'};
+ $('request').value=ok?`Usa Scalavle Ad Radar para investigar hasta 6 anuncios de ${p} en ${cc} sobre «${q.trim()}». ${b.trim()?'Prioriza la marca '+b.trim()+'. ':''}Canal de venta: ${ch}. ${price.trim()?'Precio unitario de referencia: '+price.trim()+'. ':''}${ins[p]} Clasifica cada referencia como directa, aspiracional, inspiración o por verificar. Separa precio unitario, coste del pack y adelanto. Incluye anunciante, URL individual, fecha y ángulo. Describe el inicio solo si viste el video. Si no tienes acceso, indícalo. Entrega dos pruebas con una variable por vez. No atribuyas ventas a terceros, no publiques ni programes nada.`:'Introduce un producto y un país válido.';
+ $('copyReq').disabled=!ok;$('openPortal').hidden=!ok;$('openPortal').href=ok?portal(p,cc,q.trim()):'#';
+ $('disclose').textContent=p==='Meta'?'Al abrir Meta se envían el producto y el país. Los demás datos se incluyen solo en el pedido para tu agente.':'El portal se abre sin filtros. Completa los campos en la fuente y confirma si cubre el país.';
+}
+function helpPanel(){openPanel('Cómo leer las fichas','<section><h3>Portadas y evidencia</h3><p>Las portadas IA son ilustraciones. Las imágenes aportadas por el equipo se identifican por separado. Si falta una captura se ven las iniciales de la marca. Comprueba la evidencia en cada ID antes de describir una pieza.</p></section><section><h3>Decisiones de prueba</h3><p>Las fichas agrupan títulos repetidos de la misma página y conservan los enlaces a los anuncios. Los estados son decisiones del equipo, no resultados de ventas.</p></section><div class="note">Los favoritos y las notas se guardan en este navegador para este informe. Exporta la vista CSV para conservarlos.</div>','help')}
+async function copyText(v){
+ try{await navigator.clipboard.writeText(v);toast('Texto copiado.')}catch{
+ const t=document.createElement('textarea');t.value=v;t.readOnly=true;t.className='input';$('panel').append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}if(ok)t.remove();toast(ok?'Texto copiado.':'Texto seleccionado. Copia con Ctrl+C o ⌘C.');
+ }}
+function csv(ids){
+ if(!ids.length){toast('No hay fichas para exportar.');return}
+ const rows=[['Marca','Plataforma','País','Consulta','Buscado el','ID de anuncio','Inicio','Creación','Ángulo','Decisión','Título original','Evidencia','Análisis','Siguiente paso','Nota de trabajo','Guardada','Enlace','Precio','Moneda','Tipo de precio','Formato','Objetivo','Señal','Cliente','Categoría']];
+ for(const i of ids){const g=G[i];for(const a of g.ads){rows.push([a.brand,g.platform,g.country,C[g.cuts[0]].query,C[0].date,"'"+a.id,a.start,a.created,titles[i],sing[state(i)],a.title,a.visual?.nivel||'metadatos',g.motivo,g.prueba,pref.notes[i]||'',pref.saved.includes(i)?'Sí':'No',a.url,a.precio??'',a.moneda,a.tipo_precio,format(a),a.objective,a.signal,data.cliente,data.categoria])}}
+ const cell=v=>{let s=String(v??'');if(/^\s*[-+=@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+ const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Scalavle-Radar-'+countries.join('-')+'-'+(rows.length-1)+'-anuncios.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+function reset(){f=choices();$('q').value='';filter='todos'}
+document.addEventListener('click',e=>{
+ if(e.target===$('overlay'))return closePanel();
+ const b=e.target.closest("button");if(!b){const cardEl=e.target.closest("article[data-index]");if(cardEl&&!e.target.closest("a"))detail(+cardEl.dataset.index);return;}if(b.disabled)return;
+ const d=b.dataset;
+ if(d.nav){tab=d.nav;reset();render();return}
+ if(d.status){filter=d.status; const scroll=$('states').scrollLeft;render();$('states').scrollLeft=scroll;return}
+ if(d.view){pref.view=d.view;persist();render();return}
+ if(d.net)return openPanel('Fuente de anuncios',sourceBlock(d.net),'source');
+ if(d.start)return searchPanel(d.start);
+ if(d.source){draft.platform=d.source;document.querySelectorAll('[data-source]').forEach(node=>node.classList.toggle('chosen',node.dataset.source===d.source));updateRequest();return}
+ if(d.detail!=null)return detail(+d.detail);
+ if(d.brief!=null){const i=+d.brief,g=G[i];return copyText([names[i]+' · '+titles[i],desc[i],[first[i].visual?.nivel||'metadatos',g.platform,g.country,C[0].date].join(' · '),g.motivo,g.prueba,plans[i]?'A: '+plans[i][0]+'\nB: '+plans[i][1]+'\nIndicador: '+plans[i][2]:'',$('staffNote').value,...g.ads.map(a=>a.url)].filter(Boolean).join('\n'))}
+ if(d.save!=null){
+  const i=+d.save,s=pref.saved.includes(i);
+  pref.saved=s?pref.saved.filter(v=>v!==i):[...pref.saved,i];persist();
+  if(mode==='detail'){b.innerHTML=ic('book',16,!s)+(s?' Guardar referencia':' Quitar de guardados')}
+  render();toast((s?'Se quitó de guardados.':'Referencia guardada.')+(ephemeral?' Solo en esta sesión.':''));return
+ }
+ if(d.pick!=null){const i=+d.pick;if(selected.includes(i))selected=selected.filter(k=>k!==i);else if(selected.length<3)selected.push(i);else return toast('Puedes comparar hasta tres fichas.');render();return}
+ switch(d.act){
+ case 'new':searchPanel();break;
+ case 'filters':filterPanel();break;
+ case 'filtersOff':f=choices();if(mode)closePanel();render();break;
+ case 'reset':reset();render();break;
+ case 'close':closePanel();break;
+ case 'copy':copyText($('request').value);break;
+ case 'compare':compare();break;
+ case 'clear':selected=[];render();break;
+ case 'help':helpPanel();break;
+ case 'download':csv(shown);break;
+ case 'exportCompare':csv(selected);break;
+ }
+});
+$('q').oninput=render;
+document.addEventListener('keydown',e=>{
+ if(mode){
+  if(e.key==='Escape')closePanel();
+  if(e.key==='Tab'){
+   const focus=[...$('panel').querySelectorAll('button:not(:disabled),a[href],input,select,textarea')].filter(t=>t.offsetParent!==null);
+   if(e.shiftKey&&(document.activeElement===focus[0]||document.activeElement===$('panel'))){focus.at(-1)?.focus();e.preventDefault()}
+   else if(!e.shiftKey&&document.activeElement===focus.at(-1)){focus[0]?.focus();e.preventDefault()}
+  }return;
+ }
+ if(e.key==='/'&&document.activeElement!==$('q')&&tab!=='sources'){e.preventDefault();$('q').focus()}
+});
+function searchHint(){$("q").placeholder=window.innerWidth<380?"Buscar…":"Buscar marca o ángulo…"}window.addEventListener("resize",searchHint);searchHint();setupRadar();render();
+
 </script></body></html>
